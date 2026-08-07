@@ -1,0 +1,147 @@
+# Kaynaklar — dokümanlardaki her sayısal iddianın dayanağı
+#
+# Kural: docs/ altındaki hiçbir sayı buraya bağlanmadan yazılmaz.
+# Araştırma tarihi: 2026-08-07. YouTube politikaları ve CPM'ler hızlı değişir;
+# 6 ayda bir bu listeyi yeniden doğrula.
+
+collected_at: 2026-08-07
+
+cpm_rpm:
+  - id: vidiq-niches
+    url: https://vidiq.com/blog/post/most-profitable-youtube-niches/
+    claims:
+      - "Finans kanalları 2026'da $15-50 CPM görüyor, %45 YouTube payı sonrası ~$7-25 RPM"
+      - "En yüksek CPM: finans ve kredi kartı içeriği, iyi konumlanmış kanallarda $20-50"
+
+  - id: air-rpm-by-niche
+    url: https://air.io/en/air-data-findings/which-youtube-niche-makes-the-most-money-in-2026-ranked-by-real-rpm-and-cpm
+    claims:
+      - "Education & Science 2026'nın en yüksek RPM'li nişi: medyan $10.22"
+      - "Tüm nişlerin medyanı ~$2.30 RPM"
+      - "Kids içeriği Education & Science'ın ~1/30'u kadar kazanıyor"
+
+  - id: virlo-high-rpm
+    url: https://virlo.ai/blog/highest-rpm-niches-on-youtube
+    claims:
+      - "Yüksek RPM nişleri: finans, yatırım, sigorta, B2B yazılım, gayrimenkul, pazarlama, hukuk"
+      - "En yüksek CPM nişleri, en düşüklerin (oyun, vlog, komedi) 10-20 katı kazandırıyor"
+
+  - id: bemultilingual-languages
+    url: https://www.bemultilingual.ca/blog/most-popular-languages-on-youtube-languages-with-the-highest-cpm-and-what
+    claims:
+      - "Dil bazında CPM farkları; İngilizce en yüksek bantta"
+
+  - id: dynamoi-turkey-rpm
+    url: https://dynamoi.com/learn/youtube-music-promotion/youtube-rpm-turkey
+    claims:
+      - "Türkiye RPM'i ABD'nin %91 altında"
+      - "Türkiye dünyanın 4. büyük YouTube izleyici kitlesi ama RPM çok düşük"
+    used_for: "Dil seçimi kararı — İngilizce/ABD hedefleme gerekçesi"
+    access_note: >
+      Otomatik erişim kontrolünde HTTP 403 döndü (bot koruması). Bağlantı
+      ölü değil — tarayıcıdan açılıyor. Diğer 19 kaynak 200 doğrulandı.
+
+policy:
+  - id: techrepublic-ai-monetization
+    url: https://www.techrepublic.com/article/news-youtube-ai-video-monetization-rules/
+    claims:
+      - "YouTube 15 Temmuz 2025'te 'repetitious content' politikasını 'inauthentic content' olarak yeniden adlandırdı; 16 Temmuz'da yürürlüğe girdi"
+      - "AI videoları yasaklanmadı; YPP'nin mevcut kuralları netleştirildi"
+      - "Creator'lar, AI kullananlar dahil, videolarında 'effort and creativity' göstermek zorunda"
+
+  - id: auditsocials-inauthentic
+    url: https://www.auditsocials.com/blog/youtube-inauthentic-content-policy-2026-mass-produced-ai-generated-monetization-creators-brands
+    claims:
+      - "Kapsam spam tespitinden şuraya genişledi: seri üretim şablonlar, geri dönüştürülmüş klipler, anlatısı olmayan slayt gösterileri, harici metinden birebir okunan senaryolar"
+      - "Üç aşamalı ceza: uyarı → 90 gün askı → YPP'den kalıcı çıkarma"
+
+  - id: techbriefly-2026-update
+    url: https://techbriefly.com/2026/08/06/youtube-ai-content-policy-update/
+    claims:
+      - "Ağustos 2026'da AI içerik kuralları daha da sıkılaştırıldı"
+
+  - id: quasa-avoid-slop
+    url: https://quasa.io/media/youtube-monetization-rules-in-2026-how-to-avoid-ai-slop
+    claims:
+      - "YouTube kullanılan araca 'agnostik'; ölçüt içeriğin kendisi"
+
+  - id: faceless-my-policy
+    url: https://faceless.my/youtube/youtube-inauthentic-content-policy-faceless-ai-2026/
+    claims:
+      - "Faceless kanallar kategori olarak demonetize edilmiyor"
+      - "Özgün senaryo, gerçek küratörlük ve tutarlı stil olan faceless kanallar tam uygun kalıyor"
+
+  - id: tubegen-requirements
+    url: https://www.tubegen.ai/blog/youtube-monetization-requirements
+    claims:
+      - "YPP eşiği: 1.000 abone + 12 ayda 4.000 geçerli izlenme saati, VEYA 90 günde 10 milyon geçerli Shorts izlenmesi"
+
+growth_benchmarks:
+  - id: virvid-timeline
+    url: https://virvid.ai/blog/faceless-channel-monetization-timeline-2026
+    claims:
+      - "İyi yürütülen kanalların çoğu monetizasyon eşiğine 6-12 ayda ulaşıyor"
+      - "İlk ödemeler tipik olarak $50-500/ay; ay 12-18'de $500-5.000/ay'a çıkıyor"
+      - "Haftada 3-5 yükleyen kanal: ay 1-3 çoğu video <100 izlenme, ay 4-6'da 500-800 abone"
+
+  - id: frameloop-stats
+    url: https://frameloop.ai/blog/faceless-youtube-statistics-2026
+    claims:
+      - "YouTube automation/faceless kanalların %3'ü monetizasyona ulaşıyor; %97'si üretim maliyetini çıkaramıyor"
+    used_for: "Beklenti kalibrasyonu — yol haritasındaki çıkış kriterlerinin gerekçesi"
+
+  - id: clippie-faceless-money
+    url: https://clippie.ai/blog/faceless-youtube-channels-make-money-2026
+    claims:
+      - "Faceless kanalların gelir dağılımı ve monetizasyon yolları"
+
+api_limits:
+  - id: phyllo-api-quota
+    url: https://www.getphyllo.com/post/youtube-api-limits-how-to-calculate-api-usage-cost-and-fix-exceeded-api-quota
+    claims:
+      - "YouTube Data API v3: Google Cloud projesi başına günlük 10.000 birim, Pasifik saatiyle gece yarısı sıfırlanır"
+      - "Video yükleme 1.600 birim → varsayılan kotayla günde en fazla 6 yükleme"
+      - "Daha yüksek kota Google Cloud Console üzerinden başvuruyla alınabilir"
+    used_for: "Üretim temposu tavanı — 'günde 10 video' planlarının neden imkânsız olduğu"
+
+ai_costs:
+  - id: modelslab-video-pricing
+    url: https://modelslab.com/blog/api/veo-3-1-vs-kling-3-sora-2-ai-video-api-cost-2026
+    claims:
+      - "Veo 3: 720p Standard ~$0.10/sn, 1080p Pro ~$0.75/sn"
+      - "$0.75/sn'de 1 dakika Veo 3 videosu ~$45"
+    used_for: "AI video üretiminin $0-50 bütçe dışı olduğunun kanıtı"
+
+  - id: fluxnote-video-pricing
+    url: https://fluxnote.io/blog/ai-video-generation-pricing-guide-2026
+    claims:
+      - "Kling 3.0 $0.09-0.14/sn, Sora 2 $0.10/sn"
+      - "Ayrı ses üretimi video ücretine ek $0.01-0.05/sn ekliyor"
+
+  - id: ocdevel-tts
+    url: https://ocdevel.com/blog/20250720-tts
+    claims:
+      - "Kokoro 82M parametre, CPU'da çalışıyor, çok daha büyük modellerle karşılaştırılabilir kalite"
+      - "YouTube, podcast ve sesli kitap için en doğal ses kalitesi arayanlara Kokoro öneriliyor"
+    used_for: "Seslendirme aracı seçimi"
+
+  - id: findskill-tts-benchmark
+    url: https://findskill.ai/blog/best-open-source-tts-2026/
+    claims:
+      - "Resemble AI kör testi: Chatterbox-Turbo %65.3, ElevenLabs %24.5 tercih edildi"
+      - "Açık kaynak TTS artık kör testlerde ElevenLabs'i geçebiliyor"
+
+  - id: texttolab-tts
+    url: https://texttolab.com/blog/open-source-text-to-speech
+    claims:
+      - "Fish Audio S2 Pro ~$15/1M karakter; ElevenLabs ~$165/1M karakter"
+      - "Kokoro, Chatterbox, Qwen3-TTS açık ağırlıklı, kendi sunucunda ücretsiz"
+
+verification_notes: |
+  Bu listedeki CPM/RPM rakamları sektör raporlarından derlenmiştir; YouTube
+  resmi CPM verisi yayımlamaz. Sayılar bant olarak kullanılmalı, kesin değer
+  olarak değil. Gerçek RPM kanalın izleyici coğrafyası, izleyici yaşı, video
+  uzunluğu ve reklam yerleşimine göre bu bantların dışına çıkabilir.
+
+  Kanal açıldıktan sonra bu tahminler YouTube Analytics'teki GERÇEK RPM ile
+  değiştirilmelidir. Tahminler yalnızca niş seçimi kararı içindir.

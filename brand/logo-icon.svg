@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-labelledby="t d">
+  <title id="t">The Glue Layer — icon</title>
+  <desc id="d">İki sistem düzlemi ve onları birbirine bağlayan amber "glue" katmanı.</desc>
+
+  <!-- YouTube profil fotoğrafı DAİRE olarak kırpılır. Tüm görsel içerik
+       merkezî r=256 dairesi içinde tutuldu; köşelerde bilgi yok. -->
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111E38"/>
+      <stop offset="1" stop-color="#080E1C"/>
+    </linearGradient>
+    <linearGradient id="glue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5A524"/>
+      <stop offset="1" stop-color="#FFC759"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- üst düzlem: bağlanan sistem A -->
+  <rect x="136" y="140" width="240" height="64" rx="18"
+        fill="none" stroke="#38BDF8" stroke-width="10"/>
+
+  <!-- alt düzlem: bağlanan sistem B -->
+  <rect x="136" y="308" width="240" height="64" rx="18"
+        fill="none" stroke="#38BDF8" stroke-width="10"/>
+
+  <!-- pimler: düzlemleri glue katmanına bağlayan dikey konnektörler -->
+  <g stroke="#38BDF8" stroke-width="10" stroke-linecap="round">
+    <path d="M188 204 V232"/>
+    <path d="M324 204 V232"/>
+    <path d="M188 280 V308"/>
+    <path d="M324 280 V308"/>
+  </g>
+
+  <!-- glue katmanı: iki düzlemden de taşar, çünkü bağlayan odur -->
+  <rect x="108" y="224" width="296" height="64" rx="22" fill="url(#glue)"/>
+
+  <!-- bağlantı noktaları -->
+  <g fill="#0B1220">
+    <circle cx="188" cy="256" r="11"/>
+    <circle cx="324" cy="256" r="11"/>
+  </g>
+</svg>

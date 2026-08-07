@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440"
+     role="img" aria-labelledby="t d">
+  <title id="t">The Glue Layer — YouTube kanal banner'ı</title>
+  <desc id="d">2560x1440 kanal sanatı. Tüm metin, her cihazda görünen 1546x423 güvenli alan içinde.</desc>
+
+  <!--
+    YOUTUBE BANNER GEOMETRİSİ
+      Tam görsel   : 2560 x 1440  (yükleyeceğin dosya)
+      TV           : 2560 x 1440  (tamamı)
+      Masaüstü     : 2560 x 423
+      GÜVENLİ ALAN : 1546 x 423   → x 507-2053, y 508-931
+                     Telefon dahil HER cihazda görünen tek bölge.
+    Kural: metin ve logo yalnızca güvenli alanda. Dışı dekoratif.
+    Kontrol için aşağıdaki #safe-guide grubunda display="none" → "inline" yap.
+  -->
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132244"/>
+      <stop offset="0.55" stop-color="#0B1428"/>
+      <stop offset="1" stop-color="#060B16"/>
+    </linearGradient>
+    <linearGradient id="glue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5A524"/>
+      <stop offset="1" stop-color="#FFC759"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F5A524" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#F5A524" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <ellipse cx="1280" cy="720" rx="1000" ry="520" fill="url(#glow)"/>
+
+  <!-- Dekoratif düğüm ağı: güvenli alanın DIŞINDA, masaüstü/TV'de görünür.
+       Otomasyon akışını temsil eder. -->
+  <g stroke="#38BDF8" stroke-opacity="0.22" stroke-width="3" fill="none">
+    <path d="M120 300 H360 V520 H600"/>
+    <path d="M120 1140 H420 V920 H660"/>
+    <path d="M2440 300 H2200 V520 H1960"/>
+    <path d="M2440 1140 H2140 V920 H1900"/>
+    <path d="M300 180 V300"/>
+    <path d="M2260 1260 V1140"/>
+  </g>
+  <g fill="#38BDF8" fill-opacity="0.42">
+    <circle cx="120" cy="300" r="11"/>
+    <circle cx="600" cy="520" r="11"/>
+    <circle cx="120" cy="1140" r="11"/>
+    <circle cx="660" cy="920" r="11"/>
+    <circle cx="2440" cy="300" r="11"/>
+    <circle cx="1960" cy="520" r="11"/>
+    <circle cx="2440" cy="1140" r="11"/>
+    <circle cx="1900" cy="920" r="11"/>
+  </g>
+  <g fill="#F5A524" fill-opacity="0.55">
+    <circle cx="360" cy="520" r="14"/>
+    <circle cx="2200" cy="520" r="14"/>
+    <circle cx="420" cy="920" r="14"/>
+    <circle cx="2140" cy="920" r="14"/>
+  </g>
+
+  <!-- ================= GÜVENLİ ALAN İÇERİĞİ ================= -->
+
+  <!-- ikon: 512 ızgaradan 0.42 ölçek → 215px -->
+  <g transform="translate(628, 612) scale(0.42)">
+    <rect x="136" y="140" width="240" height="64" rx="18"
+          fill="none" stroke="#38BDF8" stroke-width="12"/>
+    <rect x="136" y="308" width="240" height="64" rx="18"
+          fill="none" stroke="#38BDF8" stroke-width="12"/>
+    <g stroke="#38BDF8" stroke-width="12" stroke-linecap="round">
+      <path d="M188 204 V232"/>
+      <path d="M324 204 V232"/>
+      <path d="M188 280 V308"/>
+      <path d="M324 280 V308"/>
+    </g>
+    <rect x="108" y="224" width="296" height="64" rx="22" fill="url(#glue)"/>
+    <g fill="#0B1220">
+      <circle cx="188" cy="256" r="11"/>
+      <circle cx="324" cy="256" r="11"/>
+    </g>
+  </g>
+
+  <g font-family="'Archivo Black','Arial Black','Helvetica Neue',Helvetica,sans-serif">
+    <!-- kelime markası -->
+    <text x="890" y="712" font-size="118" font-weight="900"
+          fill="#F8FAFC" letter-spacing="3">THE GLUE LAYER</text>
+
+    <!-- vaat: ne izleyeceğini tek satırda söyler -->
+    <text x="894" y="792" font-size="46" font-weight="700"
+          fill="#F5A524" letter-spacing="1">Real automations, built end to end. No code.</text>
+
+    <!-- yayın takvimi: aboneliğe dönüşümü artırır -->
+    <text x="894" y="862" font-size="38" font-weight="700"
+          fill="#94A3B8" letter-spacing="1">New build every Tuesday &amp; Friday</text>
+  </g>
+
+  <!-- ================= /GÜVENLİ ALAN İÇERİĞİ ================= -->
+
+  <!-- Kontrol kılavuzu. Denetlemek için display="none" → display="inline" -->
+  <g id="safe-guide" display="none">
+    <rect x="507" y="508" width="1546" height="423"
+          fill="none" stroke="#22C55E" stroke-width="4" stroke-dasharray="18 12"/>
+    <rect x="0" y="508" width="2560" height="423"
+          fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="18 12"/>
+    <text x="517" y="496" font-family="monospace" font-size="30" fill="#22C55E">
+      güvenli alan 1546x423 — tüm cihazlar
+    </text>
+    <text x="10" y="972" font-family="monospace" font-size="30" fill="#EF4444">
+      masaüstü 2560x423
+    </text>
+  </g>
+</svg>

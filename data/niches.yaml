@@ -1,0 +1,391 @@
+# 20 YouTube niş adayı — ham girdiler
+#
+# Bu dosya TEK doğruluk kaynağıdır. docs/03-nis-analizi.md içindeki sıralama
+# tablosu buradan `scripts/score.py` ile ÜRETİLİR, elle yazılmaz.
+#
+# Filtre: hepsi İngilizce (ABD/İngiltere) · yüz göstermeden · $0-50/ay bütçe
+# · günde ~15 dk insan onayı ile sürdürülebilir.
+#
+# Puan alanları 1-10. Yön farkına dikkat:
+#   difficulty   : 10 = en zor           (skorda tersine çevrilir)
+#   competition  : 10 = en doymuş        (skorda tersine çevrilir)
+#   virality     : 10 = en yüksek patlama ihtimali
+#   budget_fit   : 10 = $0 görsel maliyeti (ekran kaydı gibi)
+#   policy_res.  : 10 = inauthentic content politikasına en dayanıklı
+#
+# CPM değerleri ABD/İngiltere izleyicisi içindir; kaynaklar data/sources.yaml.
+
+meta:
+  currency: USD
+  market: US/UK
+  # RPM ≈ CPM × rpm_factor. YouTube payı (%45) + monetize edilmeyen
+  # gösterimler birlikte hesaba katılmış muhafazakâr katsayı.
+  rpm_factor: 0.35
+  # Reklam dışı gelir (sponsor + affiliate + dijital ürün), olgunlaşmış bir
+  # kanalda reklam gelirinin katı olarak. Ay 6-12'de bu gelir ~0 kabul edilir.
+  non_ad_multiplier_m12_24: 1.4
+
+weights:
+  earning: 0.25            # CPM'den türetilir
+  opportunity: 0.15        # düşük rekabet
+  virality: 0.12
+  budget_fit: 0.18         # $0-50 sert kısıt
+  policy_resilience: 0.20  # kanalın hayatta kalma faktörü
+  ease: 0.10               # düşük zorluk
+  # toplam = 1.00
+
+niches:
+  - id: nocode-automation
+    name: "No-Code Automation Builds (n8n, Zapier, Make)"
+    name_tr: "Kodsuz otomasyon kurulumları"
+    cpm_usd: [15, 32]
+    difficulty: 4
+    competition: 5
+    virality: 6
+    budget_fit: 10
+    policy_resilience: 10
+    avg_views_m6: 700
+    avg_views_m18: 14000
+    videos_per_month: 20
+    broll: "Ekran kaydı — gerçekten kurduğun otomasyonun kendisi. Görsel maliyeti $0."
+    monetization: [ads, sponsor, affiliate, digital_product]
+    note: >
+      Her video kanıtlanabilir özgün bir yapım: çalışan bir otomasyon kuruyorsun.
+      "Effort and creativity" testini yapısal olarak geçer, taklit edilmesi zor.
+      SaaS sponsorları bu izleyiciyi doğrudan hedefler.
+
+  - id: b2b-saas-reviews
+    name: "B2B SaaS Reviews & Head-to-Head Comparisons"
+    name_tr: "B2B yazılım incelemeleri ve karşılaştırmaları"
+    cpm_usd: [20, 45]
+    difficulty: 5
+    competition: 6
+    virality: 4
+    budget_fit: 10
+    policy_resilience: 9
+    avg_views_m6: 500
+    avg_views_m18: 8000
+    videos_per_month: 14
+    broll: "Ekran kaydı + araçların kendi arayüzü. Görsel maliyeti $0."
+    monetization: [ads, sponsor, affiliate]
+    note: >
+      İzlenme düşük ama izleyici başına değer en yüksek gruplardan. Affiliate
+      komisyonları (yıllık abonelikte %20-30) reklam gelirini gölgede bırakır.
+
+  - id: ai-tools-business
+    name: "AI Tools Tested for Real Business Tasks"
+    name_tr: "AI araçlarının gerçek iş görevlerinde test edilmesi"
+    cpm_usd: [12, 30]
+    difficulty: 4
+    competition: 8
+    virality: 7
+    budget_fit: 10
+    policy_resilience: 9
+    avg_views_m6: 800
+    avg_views_m18: 15000
+    videos_per_month: 20
+    broll: "Ekran kaydı — aracı fiilen kullanırken. Görsel maliyeti $0."
+    monetization: [ads, sponsor, affiliate, digital_product]
+    note: >
+      Rekabet çok yoğun ve "top 10 AI tools" tarzı içerik AI slop olarak
+      işaretleniyor. Ayrışma tek yoldan: aracı gerçek bir göreve uygulayıp
+      ölçülebilir sonuç göstermek.
+
+  - id: insurance-explained
+    name: "US Insurance Explained (Health, Auto, Life)"
+    name_tr: "ABD sigorta sistemi açıklamaları"
+    cpm_usd: [20, 50]
+    difficulty: 5
+    competition: 3
+    virality: 3
+    budget_fit: 9
+    policy_resilience: 8
+    avg_views_m6: 300
+    avg_views_m18: 6000
+    videos_per_month: 12
+    broll: "Motion graphics + basit veri görselleştirme. Stok ihtiyacı minimal."
+    monetization: [ads, affiliate, lead_gen]
+    note: >
+      Kara at. Sıkıcı olduğu için rekabet çok düşük, ama reklamveren başına
+      değer en yüksek kategorilerden. İzlenme asla patlamaz; gelir izlenmeden
+      değil CPM'den gelir.
+
+  - id: cybersecurity-privacy
+    name: "Practical Cybersecurity & Digital Privacy"
+    name_tr: "Uygulamalı siber güvenlik ve dijital gizlilik"
+    cpm_usd: [12, 28]
+    difficulty: 5
+    competition: 6
+    virality: 7
+    budget_fit: 10
+    policy_resilience: 9
+    avg_views_m6: 700
+    avg_views_m18: 14000
+    videos_per_month: 18
+    broll: "Ekran kaydı + terminal. Görsel maliyeti $0."
+    monetization: [ads, sponsor, affiliate]
+    note: >
+      VPN/parola yöneticisi sponsorları bu nişte agresif harcama yapar.
+      Haber döngüsüne bağlanabildiği için viral potansiyeli yüksek.
+
+  - id: credit-cards-points
+    name: "Credit Cards, Points & Travel Hacking (US)"
+    name_tr: "Kredi kartı puanları ve seyahat hack'leri"
+    cpm_usd: [25, 50]
+    difficulty: 7
+    competition: 7
+    virality: 5
+    budget_fit: 8
+    policy_resilience: 7
+    avg_views_m6: 400
+    avg_views_m18: 9000
+    videos_per_month: 12
+    broll: "Motion graphics + kart/portal ekran kayıtları."
+    monetization: [ads, affiliate, sponsor]
+    note: >
+      YouTube'daki en yüksek CPM'li alan. Affiliate komisyonları kart başına
+      $50-200. Karşılığında: sürekli güncel kalma zorunluluğu ve YMYL denetimi.
+
+  - id: indie-founder-casestudy
+    name: "Indie Founder Teardowns & Revenue Case Studies"
+    name_tr: "Bağımsız girişimci vaka analizleri"
+    cpm_usd: [12, 28]
+    difficulty: 6
+    competition: 5
+    virality: 7
+    budget_fit: 9
+    policy_resilience: 9
+    avg_views_m6: 600
+    avg_views_m18: 13000
+    videos_per_month: 14
+    broll: "Veri görselleştirme + ürün ekran kayıtları + kamuya açık gelir verisi."
+    monetization: [ads, sponsor, digital_product]
+    note: >
+      Özgün araştırma gerektirdiği için politika açısından çok güvenli.
+      Kendi veri setini çıkarmak zaman alır ama taklit edilemez bir kanal olur.
+
+  - id: spreadsheet-tutorials
+    name: "Excel & Google Sheets for Work"
+    name_tr: "İş için Excel ve Google Sheets"
+    cpm_usd: [10, 22]
+    difficulty: 3
+    competition: 7
+    virality: 5
+    budget_fit: 10
+    policy_resilience: 8
+    avg_views_m6: 900
+    avg_views_m18: 18000
+    videos_per_month: 22
+    broll: "Ekran kaydı. Görsel maliyeti $0."
+    monetization: [ads, digital_product, affiliate]
+    note: >
+      Arama trafiği evergreen — 3 yıl önceki video hâlâ izlenir. Başlangıç
+      için en düşük riskli seçenek, tavan görece düşük.
+
+  - id: python-data-science
+    name: "Python & Data Analysis, Project-Based"
+    name_tr: "Proje tabanlı Python ve veri analizi"
+    cpm_usd: [10, 25]
+    difficulty: 5
+    competition: 7
+    virality: 4
+    budget_fit: 10
+    policy_resilience: 9
+    avg_views_m6: 700
+    avg_views_m18: 12000
+    videos_per_month: 18
+    broll: "Ekran kaydı + kod editörü. Görsel maliyeti $0."
+    monetization: [ads, sponsor, digital_product]
+    note: "Evergreen, yüksek izleme süresi. Kurs satışına doğal geçiş var."
+
+  - id: tech-career-interview
+    name: "Tech Career & Interview Prep"
+    name_tr: "Teknoloji kariyeri ve mülakat hazırlığı"
+    cpm_usd: [10, 22]
+    difficulty: 4
+    competition: 6
+    virality: 5
+    budget_fit: 10
+    policy_resilience: 8
+    avg_views_m6: 600
+    avg_views_m18: 11000
+    videos_per_month: 16
+    broll: "Ekran kaydı + whiteboard tarzı motion graphics."
+    monetization: [ads, digital_product, affiliate]
+    note: "İzleyici satın alma niyeti yüksek; kurs/koçluk satışı güçlü."
+
+  - id: us-law-explained
+    name: "US Law Explained in Plain English"
+    name_tr: "Sade dille ABD hukuku"
+    cpm_usd: [15, 40]
+    difficulty: 7
+    competition: 4
+    virality: 6
+    budget_fit: 8
+    policy_resilience: 7
+    avg_views_m6: 500
+    avg_views_m18: 12000
+    videos_per_month: 12
+    broll: "Motion graphics + kamuya açık mahkeme belgeleri."
+    monetization: [ads, lead_gen, sponsor]
+    note: >
+      Yüksek CPM + düşük rekabet cazip, ama hatalı bilgi ciddi sonuç doğurur.
+      Her videoda "bu hukuki tavsiye değildir" ve kaynak zorunlu.
+
+  - id: productivity-systems
+    name: "Productivity Systems & Note-Taking (Notion, Obsidian)"
+    name_tr: "Verimlilik sistemleri ve not tutma"
+    cpm_usd: [8, 18]
+    difficulty: 3
+    competition: 8
+    virality: 6
+    budget_fit: 10
+    policy_resilience: 7
+    avg_views_m6: 800
+    avg_views_m18: 16000
+    videos_per_month: 20
+    broll: "Ekran kaydı. Görsel maliyeti $0."
+    monetization: [ads, affiliate, digital_product]
+    note: "Şablon satışı güçlü gelir kanalı. Rekabet çok yoğun."
+
+  - id: personal-finance-us
+    name: "Personal Finance for US Beginners"
+    name_tr: "ABD'de yeni başlayanlar için kişisel finans"
+    cpm_usd: [15, 45]
+    difficulty: 7
+    competition: 9
+    virality: 6
+    budget_fit: 8
+    policy_resilience: 6
+    avg_views_m6: 500
+    avg_views_m18: 12000
+    videos_per_month: 16
+    broll: "Motion graphics + veri görselleştirme."
+    monetization: [ads, affiliate, sponsor, digital_product]
+    note: >
+      CPM mükemmel, rekabet acımasız. YMYL kategorisi: YouTube ve reklamverenler
+      güvenilirlik sinyali arar; yüzsüz kanal burada dezavantajlı.
+
+  - id: health-longevity
+    name: "Evidence-Based Health & Longevity"
+    name_tr: "Kanıta dayalı sağlık ve uzun yaşam"
+    cpm_usd: [10, 25]
+    difficulty: 7
+    competition: 8
+    virality: 7
+    budget_fit: 6
+    policy_resilience: 5
+    avg_views_m6: 700
+    avg_views_m18: 16000
+    videos_per_month: 14
+    broll: "Stok görüntü + bilimsel şema animasyonu. Stok maliyeti var."
+    monetization: [ads, affiliate, sponsor]
+    note: >
+      YMYL'in en sert ucu. Tıbbi yanlış bilgi politikası ayrıca işliyor;
+      yüzsüz + AI seslendirmeli sağlık kanalı yüksek denetim riski taşır.
+
+  - id: stock-market-data
+    name: "Data-Driven Stock Market Breakdowns"
+    name_tr: "Veriye dayalı borsa analizleri"
+    cpm_usd: [15, 40]
+    difficulty: 7
+    competition: 9
+    virality: 6
+    budget_fit: 8
+    policy_resilience: 5
+    avg_views_m6: 500
+    avg_views_m18: 11000
+    videos_per_month: 20
+    broll: "Grafik/veri görselleştirme + finansal veri API'leri."
+    monetization: [ads, affiliate, sponsor]
+    note: >
+      AI üretimi borsa içeriği zaten kategorinin tamamını şüpheli hale getirdi.
+      Politika riski yüksek; ayrıca finansal tavsiye sınırına dikkat gerekir.
+
+  - id: geopolitics-economics
+    name: "Geopolitics & Economics Explained"
+    name_tr: "Jeopolitik ve ekonomi açıklamaları"
+    cpm_usd: [6, 14]
+    difficulty: 6
+    competition: 7
+    virality: 8
+    budget_fit: 7
+    policy_resilience: 6
+    avg_views_m6: 1000
+    avg_views_m18: 28000
+    videos_per_month: 14
+    broll: "Harita animasyonu + arşiv görüntü. Harita animasyonu emek yoğun."
+    monetization: [ads, sponsor, membership]
+    note: >
+      İzlenme yüksek, CPM düşük. Güncel olaylara bağlanınca patlar ama
+      hassas konu sınıflandırması reklam gelirini kısabilir.
+
+  - id: science-explainer
+    name: "Science Explainers with Motion Graphics"
+    name_tr: "Motion graphics ile bilim anlatımı"
+    cpm_usd: [8, 20]
+    difficulty: 7
+    competition: 7
+    virality: 8
+    budget_fit: 5
+    policy_resilience: 7
+    avg_views_m6: 900
+    avg_views_m18: 25000
+    videos_per_month: 12
+    broll: "Özel motion graphics. Ucuz ama ZAMAN pahalı — 15 dk/gün'ü zorlar."
+    monetization: [ads, sponsor, membership]
+    note: >
+      Eğitim/bilim kategorisi medyan RPM'de birinci ($10.22). Sorun bütçe değil
+      zaman: kaliteli animasyon 15 dk/gün onay modeline sığmaz.
+
+  - id: real-estate-investing
+    name: "US Real Estate Investing Explained"
+    name_tr: "ABD gayrimenkul yatırımı"
+    cpm_usd: [12, 30]
+    difficulty: 6
+    competition: 8
+    virality: 5
+    budget_fit: 6
+    policy_resilience: 6
+    avg_views_m6: 450
+    avg_views_m18: 9000
+    videos_per_month: 14
+    broll: "Mülk görüntüsü gerekir — ücretsiz stokta kaliteli bulmak zor."
+    monetization: [ads, lead_gen, sponsor]
+    note: "CPM iyi ama görsel tedariki bütçeyi zorlayan tek teknoloji dışı niş."
+
+  - id: history-archival
+    name: "History Documentaries from Public Domain Archives"
+    name_tr: "Kamu malı arşivlerden tarih belgeselleri"
+    cpm_usd: [4, 10]
+    difficulty: 6
+    competition: 7
+    virality: 7
+    budget_fit: 7
+    policy_resilience: 6
+    avg_views_m6: 1000
+    avg_views_m18: 30000
+    videos_per_month: 12
+    broll: "Kamu malı arşiv (Archive.org, LoC). Ücretsiz ama telif taraması şart."
+    monetization: [ads, membership, sponsor]
+    note: >
+      En yüksek izlenme, en düşük CPM. Arşiv görüntüsünü "özgün katkı" olmadan
+      üst üste dizmek doğrudan inauthentic content tanımına giriyor.
+
+  - id: ecommerce-fba
+    name: "E-commerce & Amazon FBA Analysis"
+    name_tr: "E-ticaret ve Amazon FBA analizi"
+    cpm_usd: [10, 25]
+    difficulty: 5
+    competition: 9
+    virality: 5
+    budget_fit: 8
+    policy_resilience: 4
+    avg_views_m6: 400
+    avg_views_m18: 7000
+    videos_per_month: 16
+    broll: "Ekran kaydı + ürün araştırma araçları."
+    monetization: [ads, affiliate, digital_product]
+    note: >
+      Kategori "get rich quick" içerikle dolduğu için hem izleyici güveni
+      hem reklamveren ilgisi düşük. Analize referans olarak dahil edildi.

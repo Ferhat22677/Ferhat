@@ -1,0 +1,28 @@
+# Marka varlıklarından üretilen raster dosyalar (SVG kaynaktır)
+*.png
+*.jpg
+*.jpeg
+!docs/**/*.png
+
+# Faz 2 için: kimlik bilgileri asla commit edilmez
+.env
+.env.*
+credentials.json
+client_secret*.json
+token.json
+*.pickle
+
+# Üretim çıktıları
+output/
+renders/
+recordings/
+*.mp4
+*.mp3
+*.wav
+*.srt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

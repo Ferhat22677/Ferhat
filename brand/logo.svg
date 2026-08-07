@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" width="1400" height="400"
+     role="img" aria-labelledby="t d">
+  <title id="t">The Glue Layer — yatay logo</title>
+  <desc id="d">İkon ve kelime markası yatay kilit. Koyu zemin üzerine amber vurgu.</desc>
+
+  <!-- NOT: Yazı, path'e çevrilmedi; font olarak duruyor. Bu, metni
+       düzenlenebilir tutar ama farklı sistemlerde biraz farklı render
+       olabilir. Nihai marka dosyası için 05-uretim-hatti.md'deki
+       "metni path'e çevirme" komutuna bak. -->
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111E38"/>
+      <stop offset="1" stop-color="#080E1C"/>
+    </linearGradient>
+    <linearGradient id="glue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5A524"/>
+      <stop offset="1" stop-color="#FFC759"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="400" rx="40" fill="url(#bg)"/>
+
+  <!-- ikon, 512'lik ızgaradan 0.52 ölçekle -->
+  <g transform="translate(60, 66) scale(0.52)">
+    <rect x="136" y="140" width="240" height="64" rx="18"
+          fill="none" stroke="#38BDF8" stroke-width="10"/>
+    <rect x="136" y="308" width="240" height="64" rx="18"
+          fill="none" stroke="#38BDF8" stroke-width="10"/>
+    <g stroke="#38BDF8" stroke-width="10" stroke-linecap="round">
+      <path d="M188 204 V232"/>
+      <path d="M324 204 V232"/>
+      <path d="M188 280 V308"/>
+      <path d="M324 280 V308"/>
+    </g>
+    <rect x="108" y="224" width="296" height="64" rx="22" fill="url(#glue)"/>
+    <g fill="#0B1220">
+      <circle cx="188" cy="256" r="11"/>
+      <circle cx="324" cy="256" r="11"/>
+    </g>
+  </g>
+
+  <!-- kelime markası -->
+  <g font-family="'Archivo Black','Arial Black','Helvetica Neue',Helvetica,sans-serif"
+     font-weight="900">
+    <text x="370" y="196" font-size="96" fill="#F8FAFC" letter-spacing="2">THE GLUE</text>
+    <text x="370" y="300" font-size="96" fill="url(#glue)" letter-spacing="2">LAYER</text>
+  </g>
+
+  <!-- alt çizgi vurgusu -->
+  <rect x="372" y="330" width="150" height="10" rx="5" fill="#38BDF8"/>
+</svg>
