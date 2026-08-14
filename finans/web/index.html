@@ -1,0 +1,1295 @@
+<title>Hesap Defteri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ---------------------------------------------------------------------------
+   Jetonlar — açık tema tam paleti bare :root üzerinde
+--------------------------------------------------------------------------- */
+:root {
+  --kagit:      #F7F6F2;
+  --yuzey:      #FFFFFF;
+  --yuzey-alt:  #F1F0EA;
+  --murekkep:   #1A1D1A;
+  --murekkep-2: #55594F;
+  --murekkep-3: #83877B;
+  --cetvel:     #DDDBD3;
+  --cetvel-2:   #EBE9E2;
+  --yesil:      #14594A;
+  --yesil-yum:  #E4EFEA;
+  --kirmizi:    #A3341F;
+  --kirmizi-yum:#F6E6E1;
+  --okra:       #8A6A18;
+  --okra-yum:   #F5EEDC;
+  --odak:       #14594A;
+  --golge:      0 1px 2px rgba(26,29,26,.06), 0 4px 16px rgba(26,29,26,.05);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kagit:      #121512;
+    --yuzey:      #1A1E1A;
+    --yuzey-alt:  #222722;
+    --murekkep:   #E8E9E4;
+    --murekkep-2: #A9AEA4;
+    --murekkep-3: #7C8178;
+    --cetvel:     #2F352F;
+    --cetvel-2:   #262B26;
+    --yesil:      #4FB39B;
+    --yesil-yum:  #16302A;
+    --kirmizi:    #E8705A;
+    --kirmizi-yum:#331D18;
+    --okra:       #D6A83E;
+    --okra-yum:   #302713;
+    --odak:       #4FB39B;
+    --golge:      0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  }
+}
+
+:root[data-theme="dark"] {
+  --kagit:      #121512;
+  --yuzey:      #1A1E1A;
+  --yuzey-alt:  #222722;
+  --murekkep:   #E8E9E4;
+  --murekkep-2: #A9AEA4;
+  --murekkep-3: #7C8178;
+  --cetvel:     #2F352F;
+  --cetvel-2:   #262B26;
+  --yesil:      #4FB39B;
+  --yesil-yum:  #16302A;
+  --kirmizi:    #E8705A;
+  --kirmizi-yum:#331D18;
+  --okra:       #D6A83E;
+  --okra-yum:   #302713;
+  --odak:       #4FB39B;
+  --golge:      0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+}
+
+/* ---------------------------------------------------------------------------
+   Temel
+--------------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--kagit);
+  color: var(--murekkep);
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .94em; }
+
+:focus-visible { outline: 2px solid var(--odak); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------------------------------------------------------------------------
+   Başlık
+--------------------------------------------------------------------------- */
+.masthead {
+  border-bottom: 1px solid var(--cetvel);
+  background: var(--yuzey);
+  padding: 18px 20px 14px;
+}
+.masthead__in {
+  max-width: 1420px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: baseline;
+}
+.masthead h1 { font-size: 24px; letter-spacing: -.01em; }
+.masthead h1 .amblem {
+  display: inline-block; width: 9px; height: 9px; margin-right: 9px;
+  background: var(--yesil); border-radius: 1px; vertical-align: 2px;
+}
+.masthead .alt { color: var(--murekkep-2); font-size: 13.5px; flex: 1 1 300px; min-width: 0; }
+.masthead .arac { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------------------
+   Yerleşim
+--------------------------------------------------------------------------- */
+.sayfa {
+  max-width: 1420px; margin: 0 auto; padding: 20px;
+  display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px;
+  align-items: start;
+}
+
+/* Sekme çubuğu yalnızca tek sütuna düştüğümüzde anlamlı. Temel kural medya
+   sorgusundan ÖNCE gelmeli — aynı özgüllükte sonraki kural kazanır. */
+.sekmeler {
+  display: none; gap: 6px; padding: 0 20px; max-width: 1420px; margin: 0 auto;
+  border-bottom: 1px solid var(--cetvel);
+}
+@media (max-width: 1000px) {
+  .sayfa { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sekmeler { display: flex; }
+  .panel[hidden-mobil] { display: none; }
+}
+.sekme {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; color: var(--murekkep-2);
+  padding: 11px 14px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.sekme[aria-selected="true"] { color: var(--yesil); border-bottom-color: var(--yesil); font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   Kartlar
+--------------------------------------------------------------------------- */
+.panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.kart {
+  background: var(--yuzey); border: 1px solid var(--cetvel);
+  border-radius: 3px; box-shadow: var(--golge); overflow: hidden;
+}
+
+.kart__bas {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 12px 15px; background: none; border: 0; border-bottom: 1px solid var(--cetvel-2);
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.kart__bas:hover { background: var(--yuzey-alt); }
+.kart__bas h2 { font-size: 15.5px; flex: 1; }
+.kart__bas .ok { color: var(--murekkep-3); font-size: 11px; transition: transform .18s ease; }
+.kart[data-acik="false"] .kart__bas .ok { transform: rotate(-90deg); }
+.kart[data-acik="false"] .kart__govde { display: none; }
+.kart[data-acik="false"] .kart__bas { border-bottom-color: transparent; }
+.kart__govde { padding: 15px; display: flex; flex-direction: column; gap: 12px; }
+
+.rozet {
+  font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 2px;
+  background: var(--yuzey-alt); color: var(--murekkep-2);
+}
+.rozet[data-durum="dolu"] { background: var(--yesil-yum); color: var(--yesil); }
+.rozet[data-durum="bos"] { background: var(--okra-yum); color: var(--okra); }
+
+/* ---------------------------------------------------------------------------
+   Form
+--------------------------------------------------------------------------- */
+.izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.izgara--tek { grid-template-columns: 1fr; }
+
+label.alan { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+label.alan > span {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--murekkep-3); font-weight: 600;
+}
+
+input, select, textarea {
+  font: inherit; font-size: 14px; color: var(--murekkep);
+  background: var(--kagit); border: 1px solid var(--cetvel);
+  border-radius: 2px; padding: 7px 9px; width: 100%; min-width: 0;
+}
+input[type="number"] { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+input::placeholder { color: var(--murekkep-3); }
+textarea { font-family: var(--mono); font-size: 12px; line-height: 1.5; resize: vertical; }
+
+.satirlar { display: flex; flex-direction: column; gap: 8px; }
+
+.satir {
+  display: grid; gap: 7px; align-items: end;
+  padding: 10px; background: var(--yuzey-alt); border-radius: 3px;
+  border-left: 2px solid var(--cetvel);
+}
+/* Ad alanı kendi satırında: 420px'lik panelde 1fr'ye sıkışınca okunmaz oluyordu */
+.satir > .genis, .satir .onay { grid-column: 1 / -1; }
+.satir--gelir   { grid-template-columns: 1fr 116px 38px; }
+.satir--gider   { grid-template-columns: 1fr 116px 38px; }
+.satir--borc    { grid-template-columns: 1fr 84px 104px 38px; }
+.satir--varlik  { grid-template-columns: 1fr 110px 38px; }
+@media (max-width: 640px) {
+  .satir--gelir, .satir--gider, .satir--varlik { grid-template-columns: 1fr 84px 38px; }
+  .satir--borc { grid-template-columns: 1fr 1fr; }
+}
+
+.sil {
+  appearance: none; border: 1px solid var(--cetvel); background: var(--yuzey);
+  color: var(--murekkep-3); border-radius: 2px; cursor: pointer;
+  height: 32px; font-size: 15px; line-height: 1; padding: 0;
+}
+.sil:hover { color: var(--kirmizi); border-color: var(--kirmizi); }
+
+.dugme {
+  appearance: none; font: inherit; font-size: 13px; cursor: pointer;
+  border: 1px solid var(--cetvel); background: var(--yuzey); color: var(--murekkep);
+  padding: 7px 12px; border-radius: 2px;
+}
+.dugme:hover { background: var(--yuzey-alt); border-color: var(--murekkep-3); }
+.dugme--ana { background: var(--yesil); border-color: var(--yesil); color: var(--yuzey); font-weight: 600; }
+.dugme--ana:hover { background: var(--yesil); filter: brightness(1.12); }
+.dugme--ekle { align-self: flex-start; }
+
+.onay { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--murekkep-2); }
+.onay input { width: auto; }
+
+.ipucu { font-size: 12.5px; color: var(--murekkep-3); line-height: 1.5; }
+.ipucu strong { color: var(--murekkep-2); font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   Rapor
+--------------------------------------------------------------------------- */
+.rapor { padding: 0; }
+.rapor__bas {
+  padding: 16px 18px; border-bottom: 1px solid var(--cetvel);
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline;
+}
+.rapor__bas h2 { font-size: 19px; }
+.rapor__bas .tarih { font-size: 12px; color: var(--murekkep-3); margin-left: auto; }
+
+.bolum { padding: 16px 18px; border-bottom: 1px solid var(--cetvel-2); }
+.bolum:last-child { border-bottom: 0; }
+.bolum > h3 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--murekkep-3); font-family: var(--ui); font-weight: 700;
+  display: flex; align-items: center; gap: 9px; margin-bottom: 11px;
+}
+.bolum > h3::before {
+  content: attr(data-no); font-family: var(--mono); font-size: 11px;
+  color: var(--yesil); background: var(--yesil-yum);
+  padding: 1px 5px; border-radius: 2px; letter-spacing: 0;
+}
+.bolum > h3::after { content: ""; flex: 1; height: 1px; background: var(--cetvel-2); }
+
+.sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); background: var(--yuzey); }
+.kutu {
+  background: var(--yuzey); padding: 11px 13px;
+  border-right: 1px solid var(--cetvel-2); border-bottom: 1px solid var(--cetvel-2);
+}
+.kutu dt { font-size: 11px; color: var(--murekkep-3); text-transform: uppercase; letter-spacing: .06em; }
+.kutu dd {
+  margin: 3px 0 0; font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: 19px; letter-spacing: -.02em;
+}
+.kutu dd small { font-size: 12px; color: var(--murekkep-3); font-weight: 400; }
+.kutu--vurgu { background: var(--yesil-yum); }
+.kutu--vurgu dd { color: var(--yesil); }
+.eksi { color: var(--kirmizi); }
+
+.kaydir { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 6px 9px; text-align: left; border-bottom: 1px solid var(--cetvel-2); }
+th {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--murekkep-3); font-weight: 700; border-bottom: 1px solid var(--cetvel);
+  white-space: nowrap;
+}
+td.s, th.s { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.toplam td { border-top: 1px solid var(--cetvel); border-bottom: 0; font-weight: 700; }
+tbody tr:last-child td { border-bottom: 0; }
+
+.pil {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+}
+.pil::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pil--iyi     { background: var(--yesil-yum);   color: var(--yesil); }
+.pil--orta    { background: var(--okra-yum);    color: var(--okra); }
+.pil--kritik  { background: var(--kirmizi-yum); color: var(--kirmizi); }
+
+.bulgu { display: flex; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--cetvel-2); }
+.bulgu:last-child { border-bottom: 0; }
+.bulgu__ic { min-width: 0; }
+.bulgu__bas { font-weight: 600; font-size: 14px; }
+.bulgu__det { font-size: 13px; color: var(--murekkep-2); margin-top: 2px; }
+
+ol.adimlar { margin: 0; padding-left: 0; list-style: none; counter-reset: a; }
+ol.adimlar li {
+  counter-increment: a; display: flex; gap: 11px; padding: 9px 0;
+  border-bottom: 1px solid var(--cetvel-2); font-size: 13.5px;
+}
+ol.adimlar li:last-child { border-bottom: 0; }
+ol.adimlar li::before {
+  content: counter(a); flex: 0 0 auto; font-family: var(--mono); font-size: 11px;
+  width: 20px; height: 20px; border-radius: 50%; background: var(--yuzey-alt);
+  color: var(--murekkep-2); display: grid; place-items: center; margin-top: 1px;
+}
+
+.not {
+  font-size: 12.5px; color: var(--murekkep-2); line-height: 1.55;
+  border-left: 2px solid var(--cetvel); padding-left: 11px; margin-top: 11px;
+}
+.hesap {
+  font-family: var(--mono); font-size: 12.5px; color: var(--murekkep-2);
+  background: var(--yuzey-alt); padding: 8px 10px; border-radius: 2px; margin-top: 10px;
+  overflow-x: auto;
+}
+
+.bos { padding: 40px 20px; text-align: center; color: var(--murekkep-2); }
+.bos h3 { font-size: 17px; margin-bottom: 7px; color: var(--murekkep); }
+.bos p { font-size: 13.5px; max-width: 42ch; margin: 0 auto; }
+.eksik-liste {
+  display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 14px;
+}
+.eksik-liste span {
+  font-size: 11.5px; background: var(--okra-yum); color: var(--okra);
+  padding: 2px 8px; border-radius: 10px;
+}
+
+.altbilgi {
+  max-width: 1420px; margin: 0 auto; padding: 4px 20px 40px;
+  font-size: 12px; color: var(--murekkep-3); line-height: 1.6;
+}
+.altbilgi strong { color: var(--murekkep-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <h1><span class="amblem"></span>Hesap Defteri</h1>
+    <p class="alt">Rakamlarını gir, rapor anında hesaplansın. <strong>Veriler yalnızca bu tarayıcıda kalır</strong> — hiçbir yere gönderilmez.</p>
+    <div class="arac">
+      <button class="dugme" id="ornekDoldur" type="button">Örnek veriyle dene</button>
+      <button class="dugme" id="hepsiniSil" type="button">Sıfırla</button>
+    </div>
+  </div>
+</header>
+
+<div class="sekmeler" role="tablist">
+  <button class="sekme" role="tab" aria-selected="true" data-hedef="girdi" type="button">Verilerim</button>
+  <button class="sekme" role="tab" aria-selected="false" data-hedef="rapor" type="button">Rapor</button>
+</div>
+
+<main class="sayfa">
+  <section class="panel" id="girdi"></section>
+  <section class="panel" id="rapor"></section>
+</main>
+
+<footer class="altbilgi">
+  <p><strong>Sorumluluk sınırı.</strong> Bu sayfa bir hesaplama aracıdır, yatırım danışmanlığı değildir. Beklenen getiri ve oynaklık değerleri senin girdiğin varsayımlardır — piyasa öngörüsü değil. Hiçbir çıktı garantili kazanç anlamına gelmez. Vergi hesabı planlama amaçlı yaklaşıklamadır; beyanname için mali müşavir gerekir.</p>
+</footer>
+
+<script>
+"use strict";
+
+/* ===========================================================================
+   Sabitler
+=========================================================================== */
+const HAFTA_AY = 52 / 12;
+
+const PERIYOT = {
+  aylik:        { ad: "Aylık",        carpan: 1 },
+  haftalik:     { ad: "Haftalık",     carpan: HAFTA_AY },
+  yillik:       { ad: "Yıllık",       carpan: 1 / 12 },
+  tek_seferlik: { ad: "Tek seferlik", carpan: 0 },
+};
+
+// risk 1-10 · getiri ve oynaklık yıllık ondalık · likit = 7 günde nakde çevrilebilir
+const SINIFLAR = {
+  nakit:       { ad: "Nakit",             risk: 1,  likit: true,  getiri: 0.00, oynaklik: 0.00 },
+  mevduat:     { ad: "Vadeli mevduat",    risk: 2,  likit: true,  getiri: 0.42, oynaklik: 0.02 },
+  tahvil:      { ad: "Tahvil",            risk: 4,  likit: true,  getiri: 0.38, oynaklik: 0.10 },
+  eurobond:    { ad: "Eurobond",          risk: 5,  likit: true,  getiri: 0.07, oynaklik: 0.12 },
+  doviz:       { ad: "Döviz",             risk: 4,  likit: true,  getiri: 0.25, oynaklik: 0.15 },
+  altin:       { ad: "Altın",             risk: 5,  likit: true,  getiri: 0.30, oynaklik: 0.18 },
+  gumus:       { ad: "Gümüş",             risk: 6,  likit: true,  getiri: 0.30, oynaklik: 0.28 },
+  hisse:       { ad: "Hisse senedi",      risk: 7,  likit: true,  getiri: 0.35, oynaklik: 0.30 },
+  endeks_fonu: { ad: "Endeks fonu",       risk: 6,  likit: true,  getiri: 0.32, oynaklik: 0.25 },
+  etf:         { ad: "ETF (yabancı)",     risk: 6,  likit: true,  getiri: 0.10, oynaklik: 0.18 },
+  fon:         { ad: "Yatırım fonu",      risk: 6,  likit: true,  getiri: 0.30, oynaklik: 0.22 },
+  kripto:      { ad: "Kripto",            risk: 9,  likit: true,  getiri: 0.40, oynaklik: 0.70 },
+  gayrimenkul: { ad: "Gayrimenkul",       risk: 5,  likit: false, getiri: 0.28, oynaklik: 0.15 },
+  girisim:     { ad: "Girişim yatırımı",  risk: 10, likit: false, getiri: 0.50, oynaklik: 1.00 },
+};
+
+const KATEGORILER = ["barınma", "gıda", "ulaşım", "faturalar", "sağlık", "eğitim",
+                     "abonelik", "giyim", "eğlence", "diğer"];
+
+const VARSAYILAN = () => ({
+  profil: { yas: null, ulke: "", paraBirimi: "TRY", hedef: "", hedefTarihi: "",
+            riskSeviyesi: 5, tasarrufHedefi: null },
+  gelir: [], giderSabit: [], giderDegisken: [], borclar: [], varliklar: [],
+  acilFon: { tutar: null, nerede: "" },
+  vars: {
+    enflasyon: 32, mevduatFaizi: 42, vergiDilimi: 20,
+    kurlar: { USD: null, EUR: null },
+    siniflar: Object.fromEntries(Object.entries(SINIFLAR).map(([k, v]) =>
+      [k, { getiri: v.getiri * 100, oynaklik: v.oynaklik * 100 }])),
+    esik: { acilFonAy: 6, dtiMax: 36, kartFaiz: 30, tasarrufMin: 20, tekVarlikMax: 40, likiditeMin: 15 },
+  },
+});
+
+/* ===========================================================================
+   Matematik — finans/scripts/analiz.py ile birebir aynı formüller
+=========================================================================== */
+
+/** Yıllık efektif oranı aylık bileşiğe çevirir. r/12 kestirmesi yüksek faizde sapar. */
+const aylikOran = (yillik) => Math.pow(1 + yillik, 1 / 12) - 1;
+
+/** FV = P(1+i)^n + PMT·((1+i)^n − 1)/i */
+function gelecekDeger(anapara, aylikKatki, yillikGetiri, ay) {
+  const i = aylikOran(yillikGetiri);
+  if (Math.abs(i) < 1e-12) return anapara + aylikKatki * ay;
+  const b = Math.pow(1 + i, ay);
+  return anapara * b + aylikKatki * (b - 1) / i;
+}
+
+/** Fisher: (1+n)/(1+e) − 1 */
+const reelOran = (nominal, enflasyon) => (1 + nominal) / (1 + enflasyon) - 1;
+
+/** n = −ln(1 − i·P/PMT)/ln(1+i);  taksit faizi karşılamıyorsa null */
+function kalanAy(anapara, yillikFaiz, taksit) {
+  if (!(taksit > 0) || !(anapara > 0)) return null;
+  const i = aylikOran(yillikFaiz);
+  if (i <= 0) return anapara / taksit;
+  if (taksit <= anapara * i) return null;
+  return -Math.log(1 - i * anapara / taksit) / Math.log(1 + i);
+}
+
+/* ===========================================================================
+   Biçimlendirme
+=========================================================================== */
+const tam = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
+const bir = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function para(x, birim) {
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  const g = tam.format(Math.abs(Math.round(x)));
+  return (x < 0 ? "−" : "") + g + (birim ? " " + birim : "");
+}
+function yuzde(x, basamak = 1) {
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  const n = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
+  return (x < 0 ? "−" : "") + "%" + n.format(Math.abs(x) * 100);
+}
+const ond = (x, b = 1) => (x === null || x === undefined || !isFinite(x)) ? "—"
+  : new Intl.NumberFormat("tr-TR", { minimumFractionDigits: b, maximumFractionDigits: b }).format(x);
+const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sayi = (x) => { const n = parseFloat(x); return isFinite(n) ? n : 0; };
+const eksiSinif = (x) => x < 0 ? ' class="eksi"' : "";
+
+/* ===========================================================================
+   Durum
+=========================================================================== */
+const ANAHTAR = "hesap-defteri-v1";
+let D = VARSAYILAN();
+let depoCalisiyor = true;
+
+function yukle() {
+  try {
+    const ham = localStorage.getItem(ANAHTAR);
+    if (ham) D = Object.assign(VARSAYILAN(), JSON.parse(ham));
+  } catch (e) { depoCalisiyor = false; }
+}
+function kaydet() {
+  try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); }
+  catch (e) { depoCalisiyor = false; }
+}
+
+/* ===========================================================================
+   Hesaplama
+=========================================================================== */
+function hesapla() {
+  const s = {};
+  const birim = D.profil.paraBirimi || "TRY";
+  s.birim = birim;
+  const enf = sayi(D.vars.enflasyon) / 100;
+  const mevduat = sayi(D.vars.mevduatFaizi) / 100;
+  s.enflasyon = enf;
+  s.mevduatFaizi = mevduat;
+  s.esik = {
+    acilFonAy: sayi(D.vars.esik.acilFonAy),
+    dtiMax: sayi(D.vars.esik.dtiMax) / 100,
+    kartFaiz: sayi(D.vars.esik.kartFaiz) / 100,
+    tasarrufMin: sayi(D.vars.esik.tasarrufMin) / 100,
+    tekVarlikMax: sayi(D.vars.esik.tekVarlikMax) / 100,
+    likiditeMin: sayi(D.vars.esik.likiditeMin) / 100,
+  };
+
+  const cevir = (tutar, pb) => {
+    if (!pb || pb === birim) return tutar;
+    const kur = sayi(D.vars.kurlar[pb]);
+    return kur > 0 ? tutar * kur : null;   // kur girilmemişse hesaba katılmaz
+  };
+  s.kurEksik = [];
+
+  // -- gelir ---------------------------------------------------------------
+  s.gelirler = D.gelir.filter(g => sayi(g.tutar) > 0).map(g => {
+    const brut = sayi(g.tutar) * PERIYOT[g.periyot || "aylik"].carpan;
+    const vergi = g.tur === "brut"
+      ? (g.vergiOrani === null || g.vergiOrani === undefined || g.vergiOrani === ""
+         ? sayi(D.vars.vergiDilimi) : sayi(g.vergiOrani)) / 100
+      : 0;
+    return { ad: g.ad || "Gelir", aylik: brut * (1 - vergi), duzenli: g.duzenli !== false,
+             brut: g.tur === "brut", vergi };
+  });
+  s.gelir = s.gelirler.reduce((t, g) => t + g.aylik, 0);
+  s.haftalikGelir = s.gelir / HAFTA_AY;
+
+  // -- gider ---------------------------------------------------------------
+  const gid = [];
+  for (const [liste, tip] of [[D.giderSabit, "sabit"], [D.giderDegisken, "degisken"]]) {
+    for (const g of liste) {
+      if (!(sayi(g.tutar) > 0)) continue;
+      gid.push({ ad: g.ad || "Gider", tip, kategori: g.kategori || "diğer",
+                 zorunlu: g.zorunlu !== false,
+                 aylik: sayi(g.tutar) * PERIYOT[g.periyot || "aylik"].carpan });
+    }
+  }
+  s.giderler = gid;
+  s.sabit = gid.filter(g => g.tip === "sabit").reduce((t, g) => t + g.aylik, 0);
+  s.degisken = gid.filter(g => g.tip === "degisken").reduce((t, g) => t + g.aylik, 0);
+  s.gider = s.sabit + s.degisken;
+  s.zorunlu = gid.filter(g => g.zorunlu).reduce((t, g) => t + g.aylik, 0);
+  s.kisilabilir = gid.filter(g => !g.zorunlu).reduce((t, g) => t + g.aylik, 0);
+
+  const kat = new Map();
+  gid.forEach(g => kat.set(g.kategori, (kat.get(g.kategori) || 0) + g.aylik));
+  s.kategoriler = [...kat.entries()].sort((a, b) => b[1] - a[1]);
+
+  // -- borç ----------------------------------------------------------------
+  s.borclar = D.borclar.filter(b => sayi(b.anapara) > 0).map(b => {
+    const anapara = sayi(b.anapara), faiz = sayi(b.faiz) / 100, taksit = sayi(b.taksit);
+    return { ad: b.ad || "Borç", anapara, faiz, taksit,
+             aylikFaiz: anapara * aylikOran(faiz), ay: kalanAy(anapara, faiz, taksit) };
+  }).sort((a, b) => b.faiz - a.faiz);          // çığ (avalanche) sırası
+  s.borc = s.borclar.reduce((t, b) => t + b.anapara, 0);
+  s.taksit = s.borclar.reduce((t, b) => t + b.taksit, 0);
+  s.faizYuku = s.borclar.reduce((t, b) => t + b.aylikFaiz, 0);
+
+  // -- nakit akışı ---------------------------------------------------------
+  s.nakitAkisi = s.gelir > 0 ? s.gelir - s.gider - s.taksit : null;
+  s.tasarrufOrani = s.gelir > 0 ? s.nakitAkisi / s.gelir : null;
+  s.dti = s.gelir > 0 ? s.taksit / s.gelir : null;
+  s.tasarrufHedefi = D.profil.tasarrufHedefi === null || D.profil.tasarrufHedefi === ""
+    ? null : sayi(D.profil.tasarrufHedefi);
+
+  // -- varlık --------------------------------------------------------------
+  s.varliklar = [];
+  for (const v of D.varliklar) {
+    if (!(sayi(v.tutar) > 0)) continue;
+    const par = SINIFLAR[v.sinif] || SINIFLAR.nakit;
+    const tutar = cevir(sayi(v.tutar), v.paraBirimi);
+    if (tutar === null) { s.kurEksik.push(v.paraBirimi); continue; }
+    const ozel = D.vars.siniflar[v.sinif] || {};
+    s.varliklar.push({
+      ad: v.ad || par.ad, sinif: v.sinif, tutar, risk: par.risk, likit: par.likit,
+      getiri: sayi(ozel.getiri) / 100, oynaklik: sayi(ozel.oynaklik) / 100,
+      yatirimDisi: v.sinif === "gayrimenkul" && v.gelirGetiriyor !== true,
+    });
+  }
+  s.varlik = s.varliklar.reduce((t, v) => t + v.tutar, 0);
+  s.netDeger = s.varlik - s.borc;
+  s.kurEksik = [...new Set(s.kurEksik)];
+
+  // Oturulan konut portföy dağılımına girmez: satılamaz, kirası yok, içinde yaşanır.
+  const portfoy = s.varliklar.filter(v => !v.yatirimDisi);
+  s.portfoy = portfoy.reduce((t, v) => t + v.tutar, 0);
+
+  const dag = new Map();
+  portfoy.forEach(v => dag.set(v.sinif, (dag.get(v.sinif) || 0) + v.tutar));
+  s.dagilim = [...dag.entries()].sort((a, b) => b[1] - a[1]);
+
+  if (s.portfoy > 0) {
+    const par = (k) => {
+      const ozel = D.vars.siniflar[k] || {};
+      return { risk: SINIFLAR[k].risk, likit: SINIFLAR[k].likit,
+               getiri: sayi(ozel.getiri) / 100, oynaklik: sayi(ozel.oynaklik) / 100 };
+    };
+    s.agirlik = new Map(s.dagilim.map(([k, t]) => [k, t / s.portfoy]));
+    s.getiri = 0; s.oynaklik = 0; s.riskPuani = 0; s.hhi = 0;
+    for (const [k, w] of s.agirlik) {
+      const p = par(k);
+      s.getiri += w * p.getiri;
+      s.oynaklik += w * p.oynaklik;   // korelasyon = 1 kabulü → üst sınır
+      s.riskPuani += w * p.risk;
+      s.hhi += w * w;
+    }
+    s.etkinSinif = 1 / s.hhi;
+    s.likitPay = portfoy.filter(v => v.likit).reduce((t, v) => t + v.tutar, 0) / s.portfoy;
+    s.enBuyuk = s.dagilim[0] ? { sinif: s.dagilim[0][0], pay: s.dagilim[0][1] / s.portfoy } : null;
+    s.reelGetiri = reelOran(s.getiri, enf);
+    s.riskPrimi = s.getiri - mevduat;
+  }
+
+  // -- acil fon ------------------------------------------------------------
+  const adf = D.acilFon.tutar === null || D.acilFon.tutar === "" ? null : sayi(D.acilFon.tutar);
+  s.acilFon = adf;
+  s.zorunluToplam = s.zorunlu + s.taksit;
+  s.acilFonAy = (adf !== null && s.zorunluToplam > 0) ? adf / s.zorunluToplam : null;
+
+  // -- risk uyumu ----------------------------------------------------------
+  s.riskSeviyesi = sayi(D.profil.riskSeviyesi);
+  s.riskFarki = (s.riskPuani !== undefined && s.riskSeviyesi > 0)
+    ? s.riskPuani - s.riskSeviyesi : null;
+
+  // -- projeksiyon ---------------------------------------------------------
+  const katki = s.nakitAkisi > 0 ? s.nakitAkisi : 0;
+  s.katki = katki;
+  if (s.getiri !== undefined) {
+    s.projeksiyon = [1, 5, 10, 20].map(y => ({
+      yil: y,
+      yatirilan: s.portfoy + katki * y * 12,
+      nominal: gelecekDeger(s.portfoy, katki, s.getiri, y * 12),
+      reel: gelecekDeger(s.portfoy, katki, reelOran(s.getiri, enf), y * 12),
+    }));
+    const m = s.getiri, sd = s.oynaklik;
+    s.senaryo = [
+      ["En iyi (+2σ)", m + 2 * sd], ["İyi (+1σ)", m + sd], ["Beklenen", m],
+      ["Kötü (−1σ)", m - sd], ["En kötü (−2σ)", Math.max(m - 2 * sd, -1)],
+    ];
+    if (s.kisilabilir > 0) s.kisilabilir10y = gelecekDeger(0, s.kisilabilir, s.getiri, 120);
+  }
+
+  s.uyarilar = uyarilar(s);
+  s.eksikler = eksikler(s);
+  return s;
+}
+
+function uyarilar(s) {
+  const u = [], e = s.esik, b = s.birim;
+
+  if (s.acilFonAy !== null && s.acilFonAy < e.acilFonAy) {
+    u.push({ sev: s.acilFonAy < 3 ? "kritik" : "orta", bas: "Acil durum fonu yetersiz",
+      det: `${ond(s.acilFonAy)} aylık kapsam var, eşik ${e.acilFonAy} ay. Açık: ${para(e.acilFonAy * s.zorunluToplam - s.acilFon, b)}.` });
+  }
+  if (s.dti !== null && s.dti > e.dtiMax) {
+    u.push({ sev: "kritik", bas: "Borç yükü yüksek",
+      det: `Taksit/gelir oranı ${yuzde(s.dti)}, eşik ${yuzde(e.dtiMax)}. Yeni kredi kapasitesi yok.` });
+  }
+  for (const bd of s.borclar) {
+    if (bd.faiz > e.kartFaiz) {
+      u.push({ sev: "kritik", bas: `Yüksek faizli borç: ${bd.ad}`,
+        det: `Yıllık ${yuzde(bd.faiz)} faiz, aylık faiz maliyeti ${para(bd.aylikFaiz, b)}. Bu orandan yüksek garantili getiri yok — yatırımdan önce bu kapanır.` });
+    }
+    if (bd.ay === null && bd.taksit > 0) {
+      u.push({ sev: "kritik", bas: `Kapanmayan borç: ${bd.ad}`,
+        det: `Aylık taksit (${para(bd.taksit, b)}) aylık faizi (${para(bd.aylikFaiz, b)}) karşılamıyor. Borç her ay büyüyor.` });
+    }
+  }
+  if (s.tasarrufOrani !== null && s.tasarrufOrani < e.tasarrufMin) {
+    u.push({ sev: s.tasarrufOrani < 0 ? "kritik" : "orta", bas: "Tasarruf oranı düşük",
+      det: `${yuzde(s.tasarrufOrani)}, eşik ${yuzde(e.tasarrufMin)}.` +
+           (s.tasarrufOrani < 0 ? " Nakit akışı negatif — her ay varlık eriyor." : "") });
+  }
+  if (s.enBuyuk && s.enBuyuk.pay > e.tekVarlikMax) {
+    u.push({ sev: "orta", bas: `Yoğunlaşma riski: ${SINIFLAR[s.enBuyuk.sinif].ad}`,
+      det: `Portföyün ${yuzde(s.enBuyuk.pay)} payı tek sınıfta, eşik ${yuzde(e.tekVarlikMax)}. Etkin çeşitlendirme ${ond(s.etkinSinif)} sınıfa denk.` });
+  }
+  if (s.likitPay !== undefined && s.likitPay < e.likiditeMin) {
+    u.push({ sev: "orta", bas: "Likidite düşük",
+      det: `Portföyün likit payı ${yuzde(s.likitPay)}, eşik ${yuzde(e.likiditeMin)}. Acil nakit ihtiyacında zararına satış riski.` });
+  }
+  if (s.riskFarki !== null && Math.abs(s.riskFarki) >= 2) {
+    u.push({ sev: "orta", bas: `Portföy risk profilinin ${s.riskFarki > 0 ? "üzerinde" : "altında"}`,
+      det: `Portföy risk puanı ${ond(s.riskPuani)}/10, beyan ettiğin risk seviyesi ${s.riskSeviyesi}/10.` });
+  }
+  if (s.reelGetiri !== undefined && s.reelGetiri < 0) {
+    u.push({ sev: "kritik", bas: "Portföyün reel getirisi negatif",
+      det: `Nominal ${yuzde(s.getiri)}, enflasyon ${yuzde(s.enflasyon)} → reel ${yuzde(s.reelGetiri)}. Portföy nominalde büyürken alım gücü kaybediyor.` });
+  }
+  if (s.kurEksik.length) {
+    u.push({ sev: "orta", bas: "Kur girilmemiş",
+      det: `${s.kurEksik.join(", ")} cinsinden varlıklar hesaba katılmadı. Varsayımlar bölümünden kuru gir.` });
+  }
+  const sira = { kritik: 0, orta: 1 };
+  return u.sort((a, b2) => sira[a.sev] - sira[b2.sev]);
+}
+
+function eksikler(s) {
+  const e = [];
+  if (!s.gelirler.length) e.push("gelir");
+  if (!s.giderler.length) e.push("gider");
+  if (!s.varliklar.length) e.push("varlık");
+  if (s.acilFon === null) e.push("acil durum fonu");
+  if (!D.profil.yas) e.push("yaş");
+  if (!D.profil.hedef) e.push("yatırım hedefi");
+  if (s.tasarrufHedefi === null) e.push("tasarruf hedefi");
+  return e;
+}
+
+/* ===========================================================================
+   Girdi paneli
+=========================================================================== */
+const acikDurum = { temel: true, gelir: true, gider: true, borc: true, varlik: true, vars: false, yedek: false };
+
+function kart(id, baslik, rozet, ic) {
+  return `<div class="kart" data-kart="${id}" data-acik="${acikDurum[id] ? "true" : "false"}">
+    <button class="kart__bas" type="button" data-katla="${id}" aria-expanded="${acikDurum[id]}">
+      <h2>${baslik}</h2>
+      ${rozet ? `<span class="rozet" data-durum="${rozet.durum}">${kacis(rozet.metin)}</span>` : ""}
+      <span class="ok" aria-hidden="true">▼</span>
+    </button>
+    <div class="kart__govde">${ic}</div>
+  </div>`;
+}
+
+const alan = (etiket, tur, yol, opt = {}) => `<label class="alan${opt.genis ? " genis" : ""}">
+  <span>${kacis(etiket)}</span>
+  <input type="${tur}" data-yol="${yol}" value="${kacis(opt.deger ?? "")}"
+    ${opt.ph ? `placeholder="${kacis(opt.ph)}"` : ""}
+    ${opt.adim ? `step="${opt.adim}"` : ""} ${opt.min !== undefined ? `min="${opt.min}"` : ""}
+    ${opt.max !== undefined ? `max="${opt.max}"` : ""} inputmode="${tur === "number" ? "decimal" : "text"}">
+</label>`;
+
+const secim = (etiket, yol, secenekler, secili, opt = {}) => `<label class="alan${opt.genis ? " genis" : ""}">
+  <span>${kacis(etiket)}</span>
+  <select data-yol="${yol}">
+    ${secenekler.map(([d, a]) => `<option value="${kacis(d)}"${d === secili ? " selected" : ""}>${kacis(a)}</option>`).join("")}
+  </select>
+</label>`;
+
+function girdiPaneli(s) {
+  const b = s.birim;
+  const say = (n, t) => ({ durum: n > 0 ? "dolu" : "bos", metin: n > 0 ? `${n} kalem` : t });
+
+  // -- temel
+  const temel = `<div class="izgara">
+    ${alan("Yaş", "number", "profil.yas", { deger: D.profil.yas, ph: "29", min: 0 })}
+    ${alan("Ülke / şehir", "text", "profil.ulke", { deger: D.profil.ulke, ph: "Türkiye" })}
+    ${alan("Para birimi", "text", "profil.paraBirimi", { deger: D.profil.paraBirimi, ph: "TRY" })}
+    ${alan("Risk seviyen (1-10)", "number", "profil.riskSeviyesi", { deger: D.profil.riskSeviyesi, min: 1, max: 10 })}
+    ${alan("Yatırım hedefin", "text", "profil.hedef", { deger: D.profil.hedef, ph: "Ev peşinatı", genis: true })}
+    ${alan("Hedef tarihi", "text", "profil.hedefTarihi", { deger: D.profil.hedefTarihi, ph: "2031-06" })}
+    ${alan(`Aylık tasarruf hedefin (${b})`, "number", "profil.tasarrufHedefi", { deger: D.profil.tasarrufHedefi, ph: "15000" })}
+  </div>
+  <p class="ipucu"><strong>Risk seviyesi:</strong> 1 = anaparamı hiç riske atmam · 5 = orta dalgalanmaya dayanırım · 10 = %50 düşüşe dayanırım.</p>`;
+
+  // -- gelir
+  const gelirSatir = (g, i) => `<div class="satir satir--gelir" data-liste="gelir" data-i="${i}">
+    <label class="alan genis"><span>Kaynak</span><input type="text" data-liste="gelir" data-i="${i}" data-k="ad" value="${kacis(g.ad ?? "")}" placeholder="Maaş"></label>
+    <label class="alan"><span>Tutar</span><input type="number" data-liste="gelir" data-i="${i}" data-k="tutar" value="${kacis(g.tutar ?? "")}" inputmode="decimal"></label>
+    <label class="alan"><span>Periyot</span><select data-liste="gelir" data-i="${i}" data-k="periyot">
+      ${Object.entries(PERIYOT).map(([k, v]) => `<option value="${k}"${(g.periyot || "aylik") === k ? " selected" : ""}>${v.ad}</option>`).join("")}
+    </select></label>
+    <button class="sil" type="button" data-sil="gelir" data-i="${i}" aria-label="Bu geliri sil">✕</button>
+    <label class="onay genis"><input type="checkbox" data-liste="gelir" data-i="${i}" data-k="brutMu" ${g.tur === "brut" ? "checked" : ""}> Brüt (vergi öncesi)</label>
+    ${g.tur === "brut" ? `<label class="alan"><span>Vergi %</span><input type="number" data-liste="gelir" data-i="${i}" data-k="vergiOrani" value="${kacis(g.vergiOrani ?? "")}" placeholder="${sayi(D.vars.vergiDilimi)}" inputmode="decimal"></label>` : ""}
+    <label class="onay genis"><input type="checkbox" data-liste="gelir" data-i="${i}" data-k="duzenli" ${g.duzenli !== false ? "checked" : ""}> Düzenli / garantili</label>
+  </div>`;
+
+  const gelir = `<div class="satirlar">${D.gelir.map(gelirSatir).join("") ||
+    `<p class="ipucu">Henüz gelir eklenmedi.</p>`}</div>
+    <button class="dugme dugme--ekle" type="button" data-ekle="gelir">+ Gelir ekle</button>`;
+
+  // -- gider
+  const giderSatir = (liste) => (g, i) => `<div class="satir satir--gider">
+    <label class="alan genis"><span>Kalem</span><input type="text" data-liste="${liste}" data-i="${i}" data-k="ad" value="${kacis(g.ad ?? "")}" placeholder="Kira"></label>
+    <label class="alan"><span>Tutar</span><input type="number" data-liste="${liste}" data-i="${i}" data-k="tutar" value="${kacis(g.tutar ?? "")}" inputmode="decimal"></label>
+    <label class="alan"><span>Kategori</span><select data-liste="${liste}" data-i="${i}" data-k="kategori">
+      ${KATEGORILER.map(k => `<option value="${k}"${(g.kategori || "diğer") === k ? " selected" : ""}>${k}</option>`).join("")}
+    </select></label>
+    <button class="sil" type="button" data-sil="${liste}" data-i="${i}" aria-label="Bu gideri sil">✕</button>
+    <label class="onay genis"><input type="checkbox" data-liste="${liste}" data-i="${i}" data-k="zorunlu" ${g.zorunlu !== false ? "checked" : ""}> Zorunlu (kısılamaz)</label>
+  </div>`;
+
+  const gider = `<p class="ipucu"><strong>Sabit giderler</strong> — her ay aynı tutarda çıkanlar.</p>
+    <div class="satirlar">${D.giderSabit.map(giderSatir("giderSabit")).join("") || `<p class="ipucu">Henüz eklenmedi.</p>`}</div>
+    <button class="dugme dugme--ekle" type="button" data-ekle="giderSabit">+ Sabit gider ekle</button>
+    <p class="ipucu" style="margin-top:6px"><strong>Değişken giderler</strong> — aydan aya değişenler.</p>
+    <div class="satirlar">${D.giderDegisken.map(giderSatir("giderDegisken")).join("") || `<p class="ipucu">Henüz eklenmedi.</p>`}</div>
+    <button class="dugme dugme--ekle" type="button" data-ekle="giderDegisken">+ Değişken gider ekle</button>
+    <p class="ipucu">"Zorunlu" işaretini kaldırdığın kalemler <strong>kısılabilir harcama</strong> havuzuna girer ve raporda ayrı analiz edilir.</p>`;
+
+  // -- borç
+  const borcSatir = (bd, i) => `<div class="satir satir--borc">
+    <label class="alan genis"><span>Borç</span><input type="text" data-liste="borclar" data-i="${i}" data-k="ad" value="${kacis(bd.ad ?? "")}" placeholder="Kredi kartı"></label>
+    <label class="alan"><span>Kalan</span><input type="number" data-liste="borclar" data-i="${i}" data-k="anapara" value="${kacis(bd.anapara ?? "")}" inputmode="decimal"></label>
+    <label class="alan"><span>Faiz %</span><input type="number" data-liste="borclar" data-i="${i}" data-k="faiz" value="${kacis(bd.faiz ?? "")}" inputmode="decimal"></label>
+    <label class="alan"><span>Aylık taksit</span><input type="number" data-liste="borclar" data-i="${i}" data-k="taksit" value="${kacis(bd.taksit ?? "")}" inputmode="decimal"></label>
+    <button class="sil" type="button" data-sil="borclar" data-i="${i}" aria-label="Bu borcu sil">✕</button>
+  </div>`;
+
+  const borc = `<div class="satirlar">${D.borclar.map(borcSatir).join("") || `<p class="ipucu">Borcun yoksa bu bölümü boş bırak.</p>`}</div>
+    <button class="dugme dugme--ekle" type="button" data-ekle="borclar">+ Borç ekle</button>
+    <p class="ipucu"><strong>Faiz oranı en kritik veri.</strong> Ödeme sırası tamamen ona göre çıkıyor — <em>yıllık</em> oranı gir (kredi kartında aylık oran × 12 değil, sözleşmedeki yıllık efektif oran).</p>`;
+
+  // -- varlık
+  const varlikSatir = (v, i) => `<div class="satir satir--varlik">
+    <label class="alan genis"><span>Varlık</span><input type="text" data-liste="varliklar" data-i="${i}" data-k="ad" value="${kacis(v.ad ?? "")}" placeholder="Vadeli mevduat"></label>
+    <label class="alan"><span>Tür</span><select data-liste="varliklar" data-i="${i}" data-k="sinif">
+      ${Object.entries(SINIFLAR).map(([k, p]) => `<option value="${k}"${(v.sinif || "nakit") === k ? " selected" : ""}>${p.ad}</option>`).join("")}
+    </select></label>
+    <label class="alan"><span>Tutar</span><input type="number" data-liste="varliklar" data-i="${i}" data-k="tutar" value="${kacis(v.tutar ?? "")}" inputmode="decimal"></label>
+    <button class="sil" type="button" data-sil="varliklar" data-i="${i}" aria-label="Bu varlığı sil">✕</button>
+    <label class="alan"><span>Para birimi</span><input type="text" data-liste="varliklar" data-i="${i}" data-k="paraBirimi" value="${kacis(v.paraBirimi ?? "")}" placeholder="${kacis(b)}"></label>
+    ${v.sinif === "gayrimenkul" ? `<label class="onay genis"><input type="checkbox" data-liste="varliklar" data-i="${i}" data-k="gelirGetiriyor" ${v.gelirGetiriyor ? "checked" : ""}> Kira geliri getiriyor (işaretlenmezse oturulan konut sayılır)</label>` : ""}
+  </div>`;
+
+  const varlik = `<div class="satirlar">${D.varliklar.map(varlikSatir).join("") || `<p class="ipucu">Henüz varlık eklenmedi.</p>`}</div>
+    <button class="dugme dugme--ekle" type="button" data-ekle="varliklar">+ Varlık ekle</button>
+    <div class="izgara">
+      ${alan(`Acil durum fonu (${b})`, "number", "acilFon.tutar", { deger: D.acilFon.tutar, ph: "90000" })}
+      ${alan("Nerede duruyor", "text", "acilFon.nerede", { deger: D.acilFon.nerede, ph: "vadeli mevduat" })}
+    </div>
+    <p class="ipucu">Acil fon yukarıdaki varlıkların <strong>içinden</strong> ayrılan tutardır; toplama ikinci kez eklenmez. <strong>Oturduğun konut</strong> net değere girer ama portföy dağılımına girmez — satılamaz, kirası yoktur.</p>`;
+
+  // -- varsayımlar
+  const sinifSatir = (k) => {
+    const o = D.vars.siniflar[k] || {};
+    return `<tr>
+      <td>${kacis(SINIFLAR[k].ad)}</td>
+      <td class="s">${SINIFLAR[k].risk}/10</td>
+      <td class="s"><input type="number" data-sinif="${k}" data-k="getiri" value="${kacis(o.getiri ?? "")}" inputmode="decimal" style="width:72px"></td>
+      <td class="s"><input type="number" data-sinif="${k}" data-k="oynaklik" value="${kacis(o.oynaklik ?? "")}" inputmode="decimal" style="width:72px"></td>
+    </tr>`;
+  };
+
+  const vars = `<div class="izgara">
+      ${alan("Yıllık enflasyon %", "number", "vars.enflasyon", { deger: D.vars.enflasyon })}
+      ${alan("Mevduat faizi %", "number", "vars.mevduatFaizi", { deger: D.vars.mevduatFaizi })}
+      ${alan("Gelir vergisi dilimi %", "number", "vars.vergiDilimi", { deger: D.vars.vergiDilimi })}
+      ${alan(`1 USD = ? ${b}`, "number", "vars.kurlar.USD", { deger: D.vars.kurlar.USD, ph: "—" })}
+      ${alan(`1 EUR = ? ${b}`, "number", "vars.kurlar.EUR", { deger: D.vars.kurlar.EUR, ph: "—" })}
+    </div>
+    <p class="ipucu">Bu değerler <strong>senin varsayımlarındır, piyasa öngörüsü değildir.</strong> Değiştirdiğinde rapor anında yeniden hesaplanır.</p>
+    <h3 style="font-size:13px;margin-top:6px">Uyarı eşikleri</h3>
+    <div class="izgara">
+      ${alan("Acil fon en az kaç ay", "number", "vars.esik.acilFonAy", { deger: D.vars.esik.acilFonAy })}
+      ${alan("Borç/gelir üst sınırı %", "number", "vars.esik.dtiMax", { deger: D.vars.esik.dtiMax })}
+      ${alan("Yüksek faiz eşiği %", "number", "vars.esik.kartFaiz", { deger: D.vars.esik.kartFaiz })}
+      ${alan("Tasarruf oranı alt sınırı %", "number", "vars.esik.tasarrufMin", { deger: D.vars.esik.tasarrufMin })}
+      ${alan("Tek varlık üst payı %", "number", "vars.esik.tekVarlikMax", { deger: D.vars.esik.tekVarlikMax })}
+      ${alan("Likit alt payı %", "number", "vars.esik.likiditeMin", { deger: D.vars.esik.likiditeMin })}
+    </div>
+    <h3 style="font-size:13px;margin-top:6px">Varlık sınıfı beklentileri</h3>
+    <div class="kaydir"><table>
+      <thead><tr><th>Sınıf</th><th class="s">Risk</th><th class="s">Getiri %</th><th class="s">Oynaklık %</th></tr></thead>
+      <tbody>${Object.keys(SINIFLAR).map(sinifSatir).join("")}</tbody>
+    </table></div>
+    <p class="ipucu">Oynaklık = yıllık standart sapma; senaryo bandı bundan üretilir.</p>`;
+
+  // -- yedek
+  const yedek = `<p class="ipucu">Verilerin ${depoCalisiyor ? "bu tarayıcıya otomatik kaydediliyor" : "<strong>kaydedilemiyor</strong> (tarayıcı depolamayı engelledi)"}. Başka bir cihazda kullanmak ya da yedeklemek için aşağıdaki metni kopyala; geri yüklemek için buraya yapıştırıp <em>Yükle</em>'ye bas.</p>
+    <textarea id="yedekKutu" rows="6" spellcheck="false" aria-label="Veri yedeği">${kacis(JSON.stringify(D))}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="dugme" type="button" id="kopyala">Kopyala</button>
+      <button class="dugme" type="button" id="geriYukle">Yükle</button>
+    </div>`;
+
+  return [
+    kart("temel", "Temel bilgiler", D.profil.yas ? { durum: "dolu", metin: "dolu" } : { durum: "bos", metin: "boş" }, temel),
+    kart("gelir", "Gelir", say(D.gelir.length, "boş"), gelir),
+    kart("gider", "Giderler", say(D.giderSabit.length + D.giderDegisken.length, "boş"), gider),
+    kart("borc", "Borçlar ve krediler", say(D.borclar.length, "yok"), borc),
+    kart("varlik", "Varlıklar", say(D.varliklar.length, "boş"), varlik),
+    kart("vars", "Varsayımlar ve eşikler", null, vars),
+    kart("yedek", "Yedekle / geri yükle", null, yedek),
+  ].join("");
+}
+
+/* ===========================================================================
+   Rapor paneli
+=========================================================================== */
+const bolum = (no, baslik, ic) => `<section class="bolum"><h3 data-no="${no}">${baslik}</h3>${ic}</section>`;
+const pil = (iyi, metin) => `<span class="pil pil--${iyi ? "iyi" : "orta"}">${kacis(metin)}</span>`;
+
+function raporPaneli(s) {
+  const b = s.birim;
+
+  if (!s.gelirler.length && !s.varliklar.length) {
+    return `<div class="kart"><div class="bos">
+      <h3>Rapor buraya gelecek</h3>
+      <p>Soldan gelirini ve varlıklarını girmeye başla — her tuşa bastığında rapor yeniden hesaplanır. Nasıl göründüğünü merak ediyorsan üstteki <em>Örnek veriyle dene</em> düğmesine bas.</p>
+      ${s.eksikler.length ? `<div class="eksik-liste">${s.eksikler.map(e => `<span>${kacis(e)} eksik</span>`).join("")}</div>` : ""}
+    </div>
+    ${s.uyarilar.length ? `<div class="bolum" style="text-align:left">${s.uyarilar.map(u => `<div class="bulgu">
+      <span class="pil pil--${u.sev}">${u.sev === "kritik" ? "kritik" : "orta"}</span>
+      <div class="bulgu__ic"><div class="bulgu__bas">${kacis(u.bas)}</div><div class="bulgu__det">${u.det}</div></div>
+    </div>`).join("")}</div>` : ""}
+    </div>`;
+  }
+
+  const o = [];
+
+  // 1 ----------------------------------------------------------------------
+  o.push(bolum("01", "Finansal Durum Özeti", `<dl class="sayilar">
+    <div class="kutu kutu--vurgu"><dt>Net değer</dt><dd>${para(s.netDeger, b)}</dd></div>
+    <div class="kutu"><dt>Toplam varlık</dt><dd>${para(s.varlik, b)}</dd></div>
+    <div class="kutu"><dt>Toplam borç</dt><dd${eksiSinif(-s.borc)}>${para(-s.borc, b)}</dd></div>
+    <div class="kutu"><dt>Yatırım portföyü</dt><dd>${para(s.portfoy, b)}</dd></div>
+    <div class="kutu"><dt>Aylık net gelir</dt><dd>${para(s.gelir, b)}</dd></div>
+    <div class="kutu"><dt>Aylık gider</dt><dd>${para(s.gider, b)}</dd></div>
+    <div class="kutu"><dt>Aylık taksit</dt><dd>${para(s.taksit, b)}</dd></div>
+    <div class="kutu kutu--vurgu"><dt>Aylık nakit akışı</dt><dd${eksiSinif(s.nakitAkisi ?? 0)}>${para(s.nakitAkisi, b)}</dd></div>
+  </dl>`));
+
+  // 2 ----------------------------------------------------------------------
+  let g2 = "";
+  if (s.gelirler.length) {
+    g2 += `<div class="kaydir"><table>
+      <thead><tr><th>Gelir kaynağı</th><th class="s">Aylık</th><th class="s">Pay</th><th>Tür</th></tr></thead>
+      <tbody>${s.gelirler.map(g => `<tr>
+        <td>${kacis(g.ad)}</td><td class="s">${para(g.aylik, b)}</td>
+        <td class="s">${yuzde(g.aylik / s.gelir)}</td>
+        <td>${g.duzenli ? "düzenli" : "değişken"}${g.brut ? ` · brüt −${yuzde(g.vergi, 0)}` : ""}</td></tr>`).join("")}
+        <tr class="toplam"><td>Toplam</td><td class="s">${para(s.gelir, b)}</td><td class="s">%100,0</td><td></td></tr>
+      </tbody></table></div>`;
+    const enBuyuk = Math.max(...s.gelirler.map(g => g.aylik)) / s.gelir;
+    if (enBuyuk > 0.8) g2 += `<p class="not">Gelir yoğunlaşması: en büyük kaynak toplam gelirin ${yuzde(enBuyuk)} payına sahip. Tek kaynak riski yüksek — bu kaynak kesilirse nakit akışı çöker. Acil fon eşiğini bu yüzden yukarı çekmek mantıklı.</p>`;
+  }
+  if (s.kategoriler.length) {
+    g2 += `<div class="kaydir" style="margin-top:12px"><table>
+      <thead><tr><th>Gider kategorisi</th><th class="s">Aylık</th><th class="s">Yıllık</th><th class="s">Gelire oran</th></tr></thead>
+      <tbody>${s.kategoriler.map(([k, t]) => `<tr>
+        <td>${kacis(k)}</td><td class="s">${para(t, b)}</td><td class="s">${para(t * 12, b)}</td>
+        <td class="s">${s.gelir > 0 ? yuzde(t / s.gelir) : "—"}</td></tr>`).join("")}
+        <tr class="toplam"><td>Toplam</td><td class="s">${para(s.gider, b)}</td><td class="s">${para(s.gider * 12, b)}</td>
+        <td class="s">${s.gelir > 0 ? yuzde(s.gider / s.gelir) : "—"}</td></tr>
+      </tbody></table></div>
+      <div class="hesap">Sabit ${para(s.sabit, b)} · Değişken ${para(s.degisken, b)} · Zorunlu ${para(s.zorunlu, b)} · Kısılabilir ${para(s.kisilabilir, b)}</div>`;
+
+    const kis = s.giderler.filter(g => !g.zorunlu).sort((a, c) => c.aylik - a.aylik);
+    if (kis.length) {
+      g2 += `<div class="kaydir" style="margin-top:12px"><table>
+        <thead><tr><th>Kısılabilir kalem</th><th class="s">Aylık</th><th class="s">Yıllık</th></tr></thead>
+        <tbody>${kis.slice(0, 10).map(k => `<tr><td>${kacis(k.ad)}</td>
+          <td class="s">${para(k.aylik, b)}</td><td class="s">${para(k.aylik * 12, b)}</td></tr>`).join("")}
+        </tbody></table></div>`;
+      if (s.kisilabilir10y) {
+        g2 += `<p class="not">Bu kalemlerin tamamı portföyünün beklenen getirisiyle yatırılsaydı 10 yılda <strong>${para(s.kisilabilir10y, b)}</strong> olurdu. Harcamanın gerçek fiyatı bu — aylık ${para(s.kisilabilir, b)} değil.</p>`;
+      }
+    }
+  }
+  o.push(bolum("02", "Gelir-Gider Analizi", g2 || `<p class="ipucu">Gelir ya da gider girilmedi.</p>`));
+
+  // 3 ----------------------------------------------------------------------
+  let g3;
+  if (s.tasarrufOrani !== null) {
+    const e = s.esik;
+    g3 = `<div class="kaydir"><table>
+      <thead><tr><th>Ölçüt</th><th class="s">Değer</th><th class="s">Eşik</th><th>Durum</th></tr></thead>
+      <tbody>
+        <tr><td>Tasarruf oranı</td><td class="s">${yuzde(s.tasarrufOrani)}</td><td class="s">${yuzde(e.tasarrufMin)}</td>
+          <td>${pil(s.tasarrufOrani >= e.tasarrufMin, s.tasarrufOrani >= e.tasarrufMin ? "yeterli" : "düşük")}</td></tr>
+        <tr><td>Aylık tasarruf</td><td class="s">${para(s.nakitAkisi, b)}</td>
+          <td class="s">${s.tasarrufHedefi !== null ? para(s.tasarrufHedefi, b) : "—"}</td>
+          <td>${s.tasarrufHedefi !== null ? pil(s.nakitAkisi >= s.tasarrufHedefi, s.nakitAkisi >= s.tasarrufHedefi ? "hedefte" : "hedefin altında") : "—"}</td></tr>
+        ${s.acilFonAy !== null ? `<tr><td>Acil fon kapsamı</td><td class="s">${ond(s.acilFonAy)} ay</td>
+          <td class="s">${ond(e.acilFonAy, 0)} ay</td>
+          <td>${pil(s.acilFonAy >= e.acilFonAy, s.acilFonAy >= e.acilFonAy ? "yeterli" : "yetersiz")}</td></tr>` : ""}
+      </tbody></table></div>
+      <div class="hesap">${para(s.gelir, b)} gelir − ${para(s.gider, b)} gider − ${para(s.taksit, b)} taksit = ${para(s.nakitAkisi, b)}</div>`;
+    if (s.tasarrufHedefi !== null) {
+      const fark = s.nakitAkisi - s.tasarrufHedefi;
+      g3 += `<p class="not">Hedefine göre ${fark >= 0 ? "fazla" : "eksik"}: <strong>${para(Math.abs(fark), b)}</strong>/ay.</p>`;
+    }
+  } else g3 = `<p class="ipucu">Gelir girilmeden tasarruf oranı hesaplanamaz.</p>`;
+  o.push(bolum("03", "Tasarruf Durumu", g3));
+
+  // 4 ----------------------------------------------------------------------
+  const e = s.esik;
+  const rs = [];
+  if (s.acilFonAy !== null) rs.push(["Acil fon kapsamı", `${ond(s.acilFonAy)} ay`, `${ond(e.acilFonAy, 0)} ay`, s.acilFonAy >= e.acilFonAy]);
+  if (s.dti !== null) rs.push(["Borç / gelir (DTI)", yuzde(s.dti), yuzde(e.dtiMax), s.dti <= e.dtiMax]);
+  if (s.likitPay !== undefined) rs.push(["Likit varlık payı", yuzde(s.likitPay), yuzde(e.likiditeMin), s.likitPay >= e.likiditeMin]);
+  if (s.riskPuani !== undefined) rs.push(["Portföy risk puanı", `${ond(s.riskPuani)}/10`, `${s.riskSeviyesi}/10`, s.riskFarki === null || Math.abs(s.riskFarki) < 2]);
+  if (s.hhi !== undefined) {
+    rs.push(["Yoğunlaşma (HHI)", ond(s.hhi, 3), "0,250", s.hhi < 0.25]);
+    rs.push(["Etkin sınıf sayısı", ond(s.etkinSinif), "4", s.etkinSinif >= 4]);
+  }
+  let g4 = rs.length ? `<div class="kaydir"><table>
+    <thead><tr><th>Ölçüt</th><th class="s">Değer</th><th class="s">Eşik</th><th>Durum</th></tr></thead>
+    <tbody>${rs.map(([a, d, es, iyi]) => `<tr><td>${a}</td><td class="s">${d}</td><td class="s">${es}</td>
+      <td>${pil(iyi, iyi ? "uygun" : "eşik dışı")}</td></tr>`).join("")}</tbody></table></div>` : "";
+
+  if (s.borclar.length) {
+    g4 += `<div class="kaydir" style="margin-top:12px"><table>
+      <thead><tr><th>#</th><th>Borç</th><th class="s">Kalan</th><th class="s">Yıllık faiz</th><th class="s">Taksit</th><th class="s">Kalan süre</th><th class="s">Aylık faiz</th></tr></thead>
+      <tbody>${s.borclar.map((bd, i) => `<tr>
+        <td class="s">${i + 1}</td><td>${kacis(bd.ad)}</td>
+        <td class="s">${para(bd.anapara, b)}</td><td class="s">${yuzde(bd.faiz)}</td>
+        <td class="s">${para(bd.taksit, b)}</td>
+        <td class="s">${bd.ay === null ? '<span class="pil pil--kritik">kapanmıyor</span>' : ond(bd.ay) + " ay"}</td>
+        <td class="s">${para(bd.aylikFaiz, b)}</td></tr>`).join("")}
+        <tr class="toplam"><td></td><td>Toplam</td><td class="s">${para(s.borc, b)}</td><td class="s"></td>
+        <td class="s">${para(s.taksit, b)}</td><td class="s"></td><td class="s">${para(s.faizYuku, b)}</td></tr>
+      </tbody></table></div>
+      <p class="not"><strong>Sıralama çığ yöntemine göre</strong> — en yüksek faizli borç en üstte. Fazla ödemeni oraya yaparsan toplam faiz en aza iner. Kartopu yöntemi (en küçük bakiyeden başlamak) psikolojik olarak kolaydır ama daha pahalıdır.</p>`;
+  }
+  o.push(bolum("04", "Risk Analizi", g4 || `<p class="ipucu">Risk metrikleri için varlık ve gelir gerekiyor.</p>`));
+
+  // 5 ----------------------------------------------------------------------
+  let g5;
+  if (s.portfoy > 0) {
+    g5 = `<div class="kaydir"><table>
+      <thead><tr><th>Varlık sınıfı</th><th class="s">Tutar</th><th class="s">Pay</th><th class="s">Risk</th><th>Likit</th><th class="s">Beklenen getiri</th><th class="s">Oynaklık</th></tr></thead>
+      <tbody>${s.dagilim.map(([k, t]) => {
+        const oz = D.vars.siniflar[k] || {};
+        return `<tr><td>${kacis(SINIFLAR[k].ad)}</td><td class="s">${para(t, b)}</td>
+          <td class="s">${yuzde(t / s.portfoy)}</td><td class="s">${SINIFLAR[k].risk}/10</td>
+          <td>${SINIFLAR[k].likit ? "evet" : "hayır"}</td>
+          <td class="s">${yuzde(sayi(oz.getiri) / 100)}</td><td class="s">${yuzde(sayi(oz.oynaklik) / 100)}</td></tr>`;
+      }).join("")}
+        <tr class="toplam"><td>Portföy</td><td class="s">${para(s.portfoy, b)}</td><td class="s">%100,0</td>
+          <td class="s">${ond(s.riskPuani)}/10</td><td>${yuzde(s.likitPay)}</td>
+          <td class="s">${yuzde(s.getiri)}</td><td class="s">${yuzde(s.oynaklik)}</td></tr>
+      </tbody></table></div>
+      <div class="hesap">Reel getiri = (1 + ${ond(s.getiri, 4)}) / (1 + ${ond(s.enflasyon, 4)}) − 1 = <strong>${yuzde(s.reelGetiri)}</strong></div>
+      <p class="not">Risksiz çıpaya göre: mevduat ${yuzde(s.mevduatFaizi)} · portföy ${yuzde(s.getiri)} → <strong>${yuzde(s.riskPrimi)} risk primi</strong>.${s.riskPrimi <= 0 ? " Portföy risksiz getiriyi aşmıyor — taşınan risk şu an karşılıksız." : ""}</p>
+      <div class="kaydir" style="margin-top:12px"><table>
+        <thead><tr><th>1 yıllık senaryo</th><th class="s">Getiri</th><th class="s">Portföy değeri</th><th class="s">Fark</th></tr></thead>
+        <tbody>${s.senaryo.map(([ad, r]) => `<tr><td>${kacis(ad)}</td><td class="s"${eksiSinif(r)}>${yuzde(r)}</td>
+          <td class="s">${para(s.portfoy * (1 + r), b)}</td>
+          <td class="s"${eksiSinif(s.portfoy * r)}>${para(s.portfoy * r, b)}</td></tr>`).join("")}
+        </tbody></table></div>
+      <p class="not">Bu bir tahmindir, taahhüt değil. İki bilinen sapması var ve <strong>ters yönlüler</strong>: normal dağılım varsayımı kuyruk riskini olduğundan <em>hafif</em> gösterir (kripto tek bir yılda −%80 gördü, hiçbir −2σ bandı bunu yakalamaz); buna karşılık oynaklık korelasyon = 1 kabulüyle hesaplandığı için olduğundan <em>yüksek</em> çıkar. Bant, büyüklük sırası fikri verir — kesin aralık değil.</p>`;
+  } else g5 = `<p class="ipucu">Yatırım varlığı girilmedi. (Oturduğun konut portföye dahil edilmez.)</p>`;
+  o.push(bolum("05", "Portföy Analizi", g5));
+
+  // 6 ----------------------------------------------------------------------
+  const firsat = [];
+  if (s.borclar.length && s.getiri !== undefined) {
+    const p = s.borclar[0];
+    if (p.faiz > s.getiri) firsat.push({ bas: "En yüksek getirili hamle: borç kapatmak",
+      det: `<strong>${kacis(p.ad)}</strong> yıllık ${yuzde(p.faiz)} faizli; portföyünün beklenen getirisi ${yuzde(s.getiri)}. Bu borcu kapatmak ${yuzde(p.faiz)} <strong>garantili ve vergisiz</strong> getiriye denk — piyasada garantili karşılığı yok.` });
+  }
+  if (s.acilFonAy !== null && s.acilFonAy < e.acilFonAy) {
+    firsat.push({ bas: "Acil fon tamamlanmadan yeni riskli pozisyon açma",
+      det: "Fon yoksa kötü bir ayda pozisyon en kötü fiyattan satılır. Asıl kayıp piyasadan değil, buradan çıkar." });
+  }
+  if (s.enBuyuk && s.enBuyuk.pay > e.tekVarlikMax) {
+    const fazla = (s.enBuyuk.pay - e.tekVarlikMax) * s.portfoy;
+    firsat.push({ bas: `Yeniden dengeleme: ${SINIFLAR[s.enBuyuk.sinif].ad}`,
+      det: `Pay ${yuzde(s.enBuyuk.pay)} → hedef ${yuzde(e.tekVarlikMax)}, fazlalık ${para(fazla, b)}. Satmak yerine <strong>yeni katkıları</strong> diğer sınıflara yönlendirmek vergi ve işlem maliyeti açısından genelde daha ucuz.` });
+  }
+  if (s.likitPay !== undefined && s.likitPay < e.likiditeMin) {
+    firsat.push({ bas: "Likidite artırımı", det: "Yeni para likit sınıflara yönlendirilmeli; portföyün nakde çevrilebilir kısmı eşiğin altında." });
+  }
+  o.push(bolum("06", "Yatırım Fırsatları", (firsat.length
+    ? firsat.map(f => `<div class="bulgu"><div class="bulgu__ic"><div class="bulgu__bas">${f.bas}</div><div class="bulgu__det">${f.det}</div></div></div>`).join("")
+    : `<p class="ipucu">Verinden türetilebilen otomatik fırsat işareti çıkmadı.</p>`) +
+    `<p class="not">Bu bölüm yalnızca <strong>senin verinden türetilebilen</strong> fırsatları listeler. Belirli bir hisse ya da kripto önerisi güncel piyasa verisi ister; bu sayfanın canlı veri bağlantısı yok, o yüzden uydurmak yerine boş bırakıyor.</p>`));
+
+  // 7 ----------------------------------------------------------------------
+  o.push(bolum("07", "Kaçınılması Gereken Riskler", s.uyarilar.length
+    ? s.uyarilar.map(u => `<div class="bulgu">
+        <span class="pil pil--${u.sev}">${u.sev === "kritik" ? "kritik" : "orta"}</span>
+        <div class="bulgu__ic"><div class="bulgu__bas">${kacis(u.bas)}</div><div class="bulgu__det">${u.det}</div></div>
+      </div>`).join("")
+    : `<p class="ipucu">Tanımlı eşiklerin hiçbiri aşılmadı.</p>`));
+
+  // 8 ----------------------------------------------------------------------
+  const p30 = [];
+  s.uyarilar.filter(u => u.sev === "kritik").slice(0, 3).forEach(u => p30.push(`<strong>${kacis(u.bas)}.</strong> ${u.det}`));
+  if (s.nakitAkisi > 0) p30.push(`<strong>${para(s.nakitAkisi, b)}</strong> nakit fazlasını maaş günü otomatik talimatla ayır. Ay sonunda kalanı biriktirmek işe yaramıyor — önce öde kuralı.`);
+  if (s.kisilabilir > 0) p30.push(`Kısılabilir ${para(s.kisilabilir, b)}/ay içinden en büyük 3 kalemi gözden geçir. %30 kısarsan aylık ${para(s.kisilabilir * 0.3, b)} serbest kalır.`);
+  p30.push("Tüm harcamaları 30 gün kategorili kaydet, sonra bu sayfadaki rakamları gerçek verilerle güncelle. Değişken gider tahminleri neredeyse her zaman gerçeğin altında kalır.");
+  o.push(bolum("08", "Önümüzdeki 30 Gün", `<ol class="adimlar">${p30.map(x => `<li><span>${x}</span></li>`).join("")}</ol>`));
+
+  // 9 ----------------------------------------------------------------------
+  let g9;
+  if (s.projeksiyon) {
+    g9 = `<div class="hesap">Başlangıç ${para(s.portfoy, b)} · aylık katkı ${para(s.katki, b)} · yıllık nominal getiri ${yuzde(s.getiri)} · enflasyon ${yuzde(s.enflasyon)}</div>
+      <div class="kaydir" style="margin-top:12px"><table>
+        <thead><tr><th class="s">Yıl</th><th class="s">Yatırılan</th><th class="s">Nominal değer</th><th class="s">Bugünkü alım gücü</th><th class="s">Nominal kazanç</th></tr></thead>
+        <tbody>${s.projeksiyon.map(p => `<tr><td class="s">${p.yil}</td>
+          <td class="s">${para(p.yatirilan, b)}</td><td class="s">${para(p.nominal, b)}</td>
+          <td class="s">${para(p.reel, b)}</td>
+          <td class="s"${eksiSinif(p.nominal - p.yatirilan)}>${para(p.nominal - p.yatirilan, b)}</td></tr>`).join("")}
+        </tbody></table></div>
+      <p class="not"><strong>Asıl bakman gereken sütun "bugünkü alım gücü"</strong> — enflasyondan arındırılmış hâli. Nominal büyüme, alım gücü hiç artmadan da mümkündür. 10 ve 20 yıllık satırlar tek bir sabit getiri varsayımının uzatılmasıdır; getiri de enflasyon da bu kadar uzun süre sabit kalmaz. Karar verirken 1 ve 5 yıllık satırlara bak.</p>
+      <div class="hesap">FV = P·(1+i)ⁿ + PMT·((1+i)ⁿ − 1)/i,  i = (1+yıllık)^(1/12) − 1</div>`;
+    if (D.profil.hedef) {
+      g9 += `<p class="not">Hedefin: <strong>${kacis(D.profil.hedef)}</strong>${D.profil.hedefTarihi ? ` · ${kacis(D.profil.hedefTarihi)}` : ""}</p>`;
+    }
+  } else g9 = `<p class="ipucu">Projeksiyon için portföy verisi gerekiyor.</p>`;
+  o.push(bolum("09", "Önümüzdeki 1 Yıl ve Sonrası", g9));
+
+  // 10 ---------------------------------------------------------------------
+  const ad = [];
+  const pahali = s.borclar.filter(x => x.faiz > e.kartFaiz);
+  if (pahali.length) ad.push(`<strong>${kacis(pahali[0].ad)}</strong> borcunu kapat — ${yuzde(pahali[0].faiz)} faiz, ${para(pahali[0].anapara, b)}. Bundan yüksek garantili getiri yok.`);
+  if (s.acilFonAy !== null && s.acilFonAy < e.acilFonAy) {
+    ad.push(`Acil fonu <strong>${para(e.acilFonAy * s.zorunluToplam - s.acilFon, b)}</strong> artırarak ${ond(e.acilFonAy, 0)} aya tamamla. Likit ve anında erişilebilir yerde dursun.`);
+  }
+  if (s.tasarrufOrani !== null && s.tasarrufOrani < e.tasarrufMin) {
+    ad.push(`Tasarruf oranını ${yuzde(e.tasarrufMin)} seviyesine çıkar: aylık <strong>${para(e.tasarrufMin * s.gelir - s.nakitAkisi, b)}</strong> ek kısıntı ya da gelir gerekiyor.`);
+  }
+  if (s.enBuyuk && s.enBuyuk.pay > e.tekVarlikMax) {
+    ad.push(`<strong>${kacis(SINIFLAR[s.enBuyuk.sinif].ad)}</strong> yoğunlaşmasını yeni katkılarla seyrelt — satarak değil.`);
+  }
+  ad.push("Harcamaları 30 gün ölç ve bu sayfayı gerçek rakamlarla güncelle. Buradaki her sayının kalitesi, girdiğin verinin kalitesi kadardır.");
+  ad.push("Enflasyon, faiz ve beklenen getiri varsayımlarını 3 ayda bir yeniden kontrol et.");
+  o.push(bolum("10", "Öncelikli 5 Adım", `<ol class="adimlar">${ad.slice(0, 5).map(x => `<li><span>${x}</span></li>`).join("")}</ol>`));
+
+  return `<div class="kart rapor">
+    <div class="rapor__bas">
+      <h2>Finansal Rapor</h2>
+      ${s.uyarilar.filter(u => u.sev === "kritik").length
+        ? `<span class="pil pil--kritik">${s.uyarilar.filter(u => u.sev === "kritik").length} kritik bulgu</span>` : ""}
+      ${s.eksikler.length ? `<span class="pil pil--orta">${s.eksikler.length} veri eksik</span>` : ""}
+      <span class="tarih num">${new Date().toLocaleDateString("tr-TR")}</span>
+    </div>
+    ${o.join("")}
+  </div>`;
+}
+
+/* ===========================================================================
+   Çizim ve olaylar
+=========================================================================== */
+const $girdi = document.getElementById("girdi");
+const $rapor = document.getElementById("rapor");
+
+function ciz(sadeceRapor) {
+  const s = hesapla();
+  if (!sadeceRapor) $girdi.innerHTML = girdiPaneli(s);
+  $rapor.innerHTML = raporPaneli(s);
+}
+
+function yolaYaz(yol, deger) {
+  const p = yol.split(".");
+  let d = D;
+  for (let i = 0; i < p.length - 1; i++) d = d[p[i]];
+  d[p[p.length - 1]] = deger;
+}
+
+document.addEventListener("input", (ev) => {
+  const t = ev.target;
+  let degisti = false;
+
+  if (t.dataset.yol) {
+    const v = t.type === "number" ? (t.value === "" ? null : parseFloat(t.value)) : t.value;
+    yolaYaz(t.dataset.yol, v);
+    degisti = true;
+  } else if (t.dataset.liste) {
+    const kayit = D[t.dataset.liste][+t.dataset.i];
+    const k = t.dataset.k;
+    if (k === "brutMu") kayit.tur = t.checked ? "brut" : "net";
+    else if (t.type === "checkbox") kayit[k] = t.checked;
+    else if (t.type === "number") kayit[k] = t.value === "" ? null : parseFloat(t.value);
+    else kayit[k] = t.value;
+    degisti = true;
+  } else if (t.dataset.sinif) {
+    D.vars.siniflar[t.dataset.sinif][t.dataset.k] = t.value === "" ? 0 : parseFloat(t.value);
+    degisti = true;
+  }
+
+  if (!degisti) return;
+  kaydet();
+
+  // Satır düzenini değiştiren alanlar formu yeniden kurar; diğerlerinde odak korunur.
+  const yenidenKur = t.dataset.k === "brutMu" || t.dataset.k === "sinif";
+  if (yenidenKur) { ciz(); } else { ciz(true); tazeleRozetler(); }
+});
+
+document.addEventListener("change", (ev) => {
+  if (ev.target.tagName === "SELECT" || ev.target.type === "checkbox") {
+    // input olayı zaten yakaladı; select için Safari güvencesi
+    kaydet();
+  }
+});
+
+function tazeleRozetler() {
+  const say = { temel: D.profil.yas ? 1 : 0, gelir: D.gelir.length,
+                gider: D.giderSabit.length + D.giderDegisken.length,
+                borc: D.borclar.length, varlik: D.varliklar.length };
+  for (const [id, n] of Object.entries(say)) {
+    const r = document.querySelector(`[data-kart="${id}"] .rozet`);
+    if (!r) continue;
+    if (id === "temel") { r.dataset.durum = n ? "dolu" : "bos"; r.textContent = n ? "dolu" : "boş"; }
+    else { r.dataset.durum = n ? "dolu" : "bos"; r.textContent = n ? `${n} kalem` : (id === "borc" ? "yok" : "boş"); }
+  }
+}
+
+const YENI = {
+  gelir:        () => ({ ad: "", tutar: null, periyot: "aylik", tur: "net", duzenli: true }),
+  giderSabit:   () => ({ ad: "", tutar: null, periyot: "aylik", kategori: "barınma", zorunlu: true }),
+  giderDegisken:() => ({ ad: "", tutar: null, periyot: "aylik", kategori: "gıda", zorunlu: true }),
+  borclar:      () => ({ ad: "", anapara: null, faiz: null, taksit: null }),
+  varliklar:    () => ({ ad: "", sinif: "nakit", tutar: null, paraBirimi: "" }),
+};
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-katla], [data-ekle], [data-sil], #ornekDoldur, #hepsiniSil, #kopyala, #geriYukle, .sekme");
+  if (!t) return;
+
+  if (t.dataset.katla) {
+    const k = document.querySelector(`[data-kart="${t.dataset.katla}"]`);
+    const acik = k.dataset.acik === "true";
+    k.dataset.acik = String(!acik);
+    t.setAttribute("aria-expanded", String(!acik));
+    acikDurum[t.dataset.katla] = !acik;
+    return;
+  }
+  if (t.dataset.ekle) { D[t.dataset.ekle].push(YENI[t.dataset.ekle]()); kaydet(); ciz(); return; }
+  if (t.dataset.sil)  { D[t.dataset.sil].splice(+t.dataset.i, 1); kaydet(); ciz(); return; }
+
+  if (t.id === "ornekDoldur") { D = ORNEK(); kaydet(); ciz(); return; }
+  if (t.id === "hepsiniSil") {
+    if (confirm("Girdiğin tüm veriler bu tarayıcıdan silinecek. Devam edilsin mi?")) {
+      D = VARSAYILAN(); kaydet(); ciz();
+    }
+    return;
+  }
+  if (t.id === "kopyala") {
+    const k = document.getElementById("yedekKutu");
+    k.select();
+    navigator.clipboard?.writeText(k.value).then(
+      () => { t.textContent = "Kopyalandı"; setTimeout(() => t.textContent = "Kopyala", 1600); },
+      () => { t.textContent = "Kopyalanamadı — elle seç"; setTimeout(() => t.textContent = "Kopyala", 2600); });
+    return;
+  }
+  if (t.id === "geriYukle") {
+    try {
+      const y = JSON.parse(document.getElementById("yedekKutu").value);
+      if (!y || typeof y !== "object" || !y.profil) throw new Error("biçim");
+      D = Object.assign(VARSAYILAN(), y);
+      kaydet(); ciz();
+    } catch (err) {
+      alert("Yapıştırdığın metin okunamadı. Bu kutudan kopyalanmış tam metni yapıştırdığından emin ol.");
+    }
+    return;
+  }
+  if (t.classList.contains("sekme")) {
+    document.querySelectorAll(".sekme").forEach(x => x.setAttribute("aria-selected", String(x === t)));
+    $girdi.toggleAttribute("hidden-mobil", t.dataset.hedef !== "girdi");
+    $rapor.toggleAttribute("hidden-mobil", t.dataset.hedef !== "rapor");
+  }
+});
+
+/* ===========================================================================
+   Örnek veri — "nasıl görünüyor" sorusuna cevap
+=========================================================================== */
+function ORNEK() {
+  const v = VARSAYILAN();
+  v.profil = { yas: 29, ulke: "Türkiye", paraBirimi: "TRY", hedef: "Ev peşinatı",
+               hedefTarihi: "2031-06", riskSeviyesi: 6, tasarrufHedefi: 15000 };
+  v.gelir = [
+    { ad: "Maaş", tutar: 65000, periyot: "aylik", tur: "net", duzenli: true },
+    { ad: "Freelance", tutar: 4000, periyot: "haftalik", tur: "brut", vergiOrani: 20, duzenli: false },
+  ];
+  v.giderSabit = [
+    { ad: "Kira", tutar: 18000, periyot: "aylik", kategori: "barınma", zorunlu: true },
+    { ad: "Aidat", tutar: 2500, periyot: "aylik", kategori: "barınma", zorunlu: true },
+    { ad: "Spor salonu", tutar: 1200, periyot: "aylik", kategori: "abonelik", zorunlu: false },
+    { ad: "Dijital abonelikler", tutar: 900, periyot: "aylik", kategori: "abonelik", zorunlu: false },
+  ];
+  v.giderDegisken = [
+    { ad: "Market", tutar: 12000, periyot: "aylik", kategori: "gıda", zorunlu: true },
+    { ad: "Dışarıda yemek", tutar: 6000, periyot: "aylik", kategori: "gıda", zorunlu: false },
+    { ad: "Ulaşım", tutar: 3000, periyot: "aylik", kategori: "ulaşım", zorunlu: true },
+  ];
+  v.borclar = [
+    { ad: "Kredi kartı", anapara: 35000, faiz: 55, taksit: 5000 },
+    { ad: "İhtiyaç kredisi", anapara: 120000, faiz: 42, taksit: 6800 },
+  ];
+  v.varliklar = [
+    { ad: "Vadesiz hesap", sinif: "nakit", tutar: 40000, paraBirimi: "" },
+    { ad: "Vadeli mevduat", sinif: "mevduat", tutar: 150000, paraBirimi: "" },
+    { ad: "Gram altın", sinif: "altin", tutar: 380000, paraBirimi: "" },
+    { ad: "Dolar", sinif: "doviz", tutar: 2000, paraBirimi: "USD" },
+    { ad: "Bitcoin", sinif: "kripto", tutar: 1800, paraBirimi: "USD" },
+    { ad: "BIST hisseleri", sinif: "hisse", tutar: 90000, paraBirimi: "" },
+    { ad: "Oturulan daire", sinif: "gayrimenkul", tutar: 4200000, paraBirimi: "", gelirGetiriyor: false },
+  ];
+  v.acilFon = { tutar: 90000, nerede: "vadeli mevduat" };
+  v.vars.kurlar = { USD: 41.5, EUR: 45 };
+  return v;
+}
+
+/* ===========================================================================
+   Başlat
+=========================================================================== */
+document.documentElement.lang = "tr";   // CSS uppercase: i→İ, ı→I (Türkçe kuralı)
+$rapor.toggleAttribute("hidden-mobil", true);  // sekme çubuğu "Verilerim" ile açılır
+yukle();
+ciz();
+</script>
