@@ -4,6 +4,9 @@ Sıfırdan İngilizce (ABD/İngiltere hedefli), yüz göstermeden yönetilen bir
 
 **Faz 1 (bu repo): strateji ve niş analizi.** Faz 2: üretim hattının kodu.
 
+> Bu repodaki diğer çalışma: [**eBay'de Sıfırdan Satış**](ebay/README.md) —
+> Türkiye'den eBay satışı, barkod okutarak ürün değerlendirme ve kâr hesaplayıcı.
+
 ---
 
 ## Nereden başlamalı
