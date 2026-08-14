@@ -147,15 +147,20 @@ Amaç kâr değil, **ilk 25 işlemi ve puanı** biriktirmek — blokajı kaldır
 
 | Kaynak | Ne için |
 |---|---|
-| Bit pazarı / antikacı (Feriköy, Bomonti, taşra ilçeleri) | Vintage, koleksiyon, pirinç/bakır, eski kamera-lens |
-| Sahaf ve plakçı | Niş kitap, plak, efemera — hafif ve yüksek marjlı |
-| Toptancı çarşıları (Kapalıçarşı, Mahmutpaşa, Perşembe Pazarı) | Takı, seramik, tekstil aksesuar, el sanatı |
+| Bit pazarı / antikacı (Feriköy, Dolapdere, Horhor) | Vintage, koleksiyon, eski kamera-lens, saat |
+| Sahaf ve plakçı (Akmar, Aslıhan, Beyazıt) | Plak, niş kitap, efemera — hafif ve yüksek marjlı |
+| Toptancı çarşıları (Kapalıçarşı hanları, Tahtakale) | Gümüş takı, hediyelik, el sanatı |
 | Dolap / Letgo / sahibinden | İkinci el marka ürün — **orijinallik riski var, dikkat** |
 | Tasfiye / stok fazlası ilanları | Tek kalemde çok adet, aynı listeyi tekrar tekrar aç |
 | Yedek parça (otomotiv, elektronik, hobi) | Küçük, ağır olmayan, arayan çok az satıcı var |
 
+📍 **İstanbul'daysan:** adres, gün ve saat düzeyinde saha rehberi →
+[ebay/istanbul-tedarik.md](istanbul-tedarik.md)
+
 ### Satma
 
+- **Kültür varlığı** (100+ yaşında eser, sikke, arkeolojik obje) — yurt dışına
+  çıkarmak **5-12 yıl hapis**. Ayrıntı: [istanbul-tedarik.md](istanbul-tedarik.md#1-kültür-varlığı-ihracatı-suçtur)
 - **Replika / marka taklidi** — hesap kapanır, itiraz şansın yok.
 - **Sıvı, kozmetik, gıda, batarya** — gümrük ve kargo yasakları.
 - **Garantili elektronik cihaz** — iade geldiğinde kargo kârı yer.
