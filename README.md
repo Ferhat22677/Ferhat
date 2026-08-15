@@ -116,3 +116,16 @@ senaryo → seslendirme → montaj → altyazı → thumbnail → SEO
 ```
 
 Şartname: [05 §8](docs/05-uretim-hatti.md#8-faz-2de-yazılacaklar).
+
+---
+
+## Bu depodaki diğer proje
+
+**[finans/](finans/README.md)** — kişisel finans hesap altyapısı. Gelir, gider,
+borç ve varlık verisinden 10 bölümlük rapor üretir: nakit akışı, tasarruf oranı,
+portföy dağılımı, risk metrikleri, reel getiri ve bileşik projeksiyon. YouTube
+projesinden bağımsızdır.
+
+> Depo **public** olduğu için gerçek finansal veri commit edilmez;
+> `finans/data/profil.yaml` `.gitignore` içindedir. Ayrıntı:
+> [finans/README.md](finans/README.md#️-önce-bunu-oku--bu-depo-herkese-açık).

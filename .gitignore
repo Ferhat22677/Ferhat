@@ -26,3 +26,8 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Kişisel finans: gerçek veri ASLA commit edilmez (depo herkese açık).
+# Şema `finans/data/profil.ornek.yaml` içinde versiyonlanır.
+finans/data/profil.yaml
+finans/raporlar/*.md

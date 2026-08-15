@@ -1,0 +1,178 @@
+# Kişisel finans profili — ŞABLON
+#
+# ⚠️ BU DOSYAYA GERÇEK RAKAM YAZMA. Depo herkese açık; buraya yazılan her şey
+# yayınlanır. Kendi kopyanı üret, gerçek verini oraya gir:
+#
+#     cp finans/data/profil.ornek.yaml finans/data/profil.yaml
+#
+# `profil.yaml` .gitignore içindedir ve commit edilmez.
+#
+# Tüm raporlar bu dosyadan `finans/scripts/analiz.py` ile ÜRETİLİR.
+# Rapordaki hiçbir sayı elle yazılmaz; burayı güncelle, scripti çalıştır.
+#
+# Boş bırakılan alanlar rapora "EKSİK VERİ" olarak düşer ve o bölümün
+# hesabı yapılmaz. Tahmin edilmez — eksik veri, yanlış tavsiye demektir.
+#
+# Para birimi: her kalem `para_birimi` alanı taşıyabilir. Taşımıyorsa
+# `profil.para_birimi` varsayılır. Çevrim `varsayimlar.kurlar` ile yapılır.
+
+profil:
+  yas:                    # örn. 29
+  ulke:                   # örn. "Türkiye"
+  para_birimi:            # örn. "TRY" — raporun ana birimi
+  medeni_durum:           # örn. "bekar" / "evli, 1 çocuk"  (vergi ve risk kapasitesi için)
+  yatirim_hedefi:         # örn. "5 yılda ev peşinatı 2.000.000 TRY"
+  hedef_tarihi:           # örn. "2031-06"
+  risk_seviyesi:          # 1-10 (1 = anaparayı hiç riske atmam, 10 = %50 dalgalanmaya dayanırım)
+  aylik_tasarruf_hedefi:  # örn. 15000
+
+# ---------------------------------------------------------------------------
+# GELİR — periyot: aylik | haftalik | yillik | tek_seferlik
+# tur: net (elime geçen) | brut (vergi öncesi). Brütse `vergi_orani` gir.
+# ---------------------------------------------------------------------------
+gelir: []
+  # - ad: "Maaş"
+  #   tutar: 65000
+  #   periyot: aylik
+  #   tur: net
+  #   duzenli: true
+  # - ad: "Freelance"
+  #   tutar: 4000
+  #   periyot: haftalik
+  #   tur: brut
+  #   vergi_orani: 0.20
+  #   duzenli: false
+
+# ---------------------------------------------------------------------------
+# GİDERLER — kategori serbest metin; rapor kategoriye göre gruplar.
+# `zorunlu: false` olan kalemler "kısılabilir harcama" havuzuna girer.
+# ---------------------------------------------------------------------------
+giderler:
+  sabit: []
+    # - ad: "Kira"
+    #   tutar: 18000
+    #   periyot: aylik
+    #   kategori: barinma
+    #   zorunlu: true
+    # - ad: "Spor salonu"
+    #   tutar: 1200
+    #   periyot: aylik
+    #   kategori: abonelik
+    #   zorunlu: false
+
+  degisken: []
+    # - ad: "Market"
+    #   tutar: 12000
+    #   periyot: aylik
+    #   kategori: gida
+    #   zorunlu: true
+    # - ad: "Dışarıda yemek"
+    #   tutar: 6000
+    #   periyot: aylik
+    #   kategori: gida
+    #   zorunlu: false
+
+# ---------------------------------------------------------------------------
+# BORÇLAR VE KREDİLER
+# yillik_faiz: ondalık (%39 → 0.39). Faizsizse 0.
+# ---------------------------------------------------------------------------
+borclar: []
+  # - ad: "İhtiyaç kredisi"
+  #   tur: kredi
+  #   kalan_anapara: 120000
+  #   yillik_faiz: 0.42
+  #   aylik_taksit: 6800
+  #   kalan_ay: 24
+  # - ad: "Kredi kartı"
+  #   tur: kart
+  #   kalan_anapara: 35000
+  #   yillik_faiz: 0.55
+  #   aylik_taksit: 5000
+  #   kalan_ay: 8
+
+# ---------------------------------------------------------------------------
+# VARLIKLAR — `sinif` alanı varsayimlar.varlik_siniflari ile eşleşmeli.
+# Eşleşmeyen sınıf hata verir (sessizce yanlış risk puanı üretmemek için).
+# ---------------------------------------------------------------------------
+varliklar: []
+  # - ad: "Vadesiz hesap"
+  #   sinif: nakit
+  #   tutar: 40000
+  # - ad: "Vadeli mevduat"
+  #   sinif: mevduat
+  #   tutar: 150000
+  # - ad: "Gram altın (85 gr)"
+  #   sinif: altin
+  #   tutar: 380000
+  # - ad: "USD"
+  #   sinif: doviz
+  #   tutar: 2000
+  #   para_birimi: USD
+  # - ad: "BTC (0.05)"
+  #   sinif: kripto
+  #   tutar: 1800
+  #   para_birimi: USD
+  # - ad: "BIST hisseleri"
+  #   sinif: hisse
+  #   tutar: 90000
+  # - ad: "Serbest fon"
+  #   sinif: fon
+  #   tutar: 60000
+  # - ad: "Daire (oturulan)"
+  #   sinif: gayrimenkul
+  #   tutar: 4200000
+  #   gelir_getiriyor: false
+
+# Acil durum fonu: yukarıdaki varlıkların İÇİNDEN ayrılan tutar.
+# Toplam varlığa ikinci kez eklenmez; sadece kapsam ayı hesaplanır.
+acil_durum_fonu:
+  tutar:                  # örn. 90000
+  nerede:                 # örn. "vadeli mevduat, 32 gün"
+
+# ---------------------------------------------------------------------------
+# VARSAYIMLAR — hepsi tartışmaya açık girdilerdir, kehanet değil.
+# Rapordaki her beklenti sayısı buradan gelir. Katılmadığın değeri değiştir,
+# rapor kendini yeniden hesaplar.
+# ---------------------------------------------------------------------------
+varsayimlar:
+  guncelleme_tarihi:      # örn. "2026-08-14" — bu sayıları en son ne zaman doğruladın
+  kaynak_notu: "Beklenen getiri ve oynaklık değerleri kullanıcı/danışman tarafından girilir; piyasa garantisi değildir."
+
+  enflasyon_yillik:       # örn. 0.32  — reel getiri hesabı için
+  mevduat_faizi_yillik:   # örn. 0.42  — risksiz getiri karşılaştırma çıpası
+  gelir_vergisi_dilimi:   # örn. 0.20  — ek gelir üzerindeki marjinal vergi
+
+  # Yabancı para kalemlerini ana para birimine çevirmek için: 1 birim = kaç ana birim
+  kurlar: {}
+    # USD: 41.5
+    # EUR: 45.0
+
+  # Varlık sınıfı parametreleri.
+  # risk        : 1-10, anapara kaybı ve oynaklık birlikte (1 = mevduat, 10 = altcoin)
+  # likit       : 7 gün içinde ciddi iskonto olmadan nakde çevrilebilir mi
+  # getiri      : yıllık beklenen NOMİNAL getiri (ondalık)
+  # oynaklik    : yıllık standart sapma (ondalık) — senaryo aralığı bundan üretilir
+  varlik_siniflari:
+    nakit:        {risk: 1,  likit: true,  getiri: 0.00, oynaklik: 0.00}
+    mevduat:      {risk: 2,  likit: true,  getiri: 0.42, oynaklik: 0.02}
+    tahvil:       {risk: 4,  likit: true,  getiri: 0.38, oynaklik: 0.10}
+    eurobond:     {risk: 5,  likit: true,  getiri: 0.07, oynaklik: 0.12}
+    doviz:        {risk: 4,  likit: true,  getiri: 0.25, oynaklik: 0.15}
+    altin:        {risk: 5,  likit: true,  getiri: 0.30, oynaklik: 0.18}
+    gumus:        {risk: 6,  likit: true,  getiri: 0.30, oynaklik: 0.28}
+    hisse:        {risk: 7,  likit: true,  getiri: 0.35, oynaklik: 0.30}
+    endeks_fonu:  {risk: 6,  likit: true,  getiri: 0.32, oynaklik: 0.25}
+    etf:          {risk: 6,  likit: true,  getiri: 0.10, oynaklik: 0.18}
+    fon:          {risk: 6,  likit: true,  getiri: 0.30, oynaklik: 0.22}
+    kripto:       {risk: 9,  likit: true,  getiri: 0.40, oynaklik: 0.70}
+    gayrimenkul:  {risk: 5,  likit: false, getiri: 0.28, oynaklik: 0.15}
+    girisim:      {risk: 10, likit: false, getiri: 0.50, oynaklik: 1.00}
+
+  # Uyarı eşikleri — rapordaki kırmızı bayraklar bu sınırlardan üretilir.
+  esikler:
+    acil_fon_ay_min: 6          # zorunlu giderin kaç aylığı elde durmalı
+    dti_max: 0.36               # aylık borç taksiti / net gelir
+    kart_faiz_uyari: 0.30       # bu faizin üstündeki borç her yatırımdan önce kapatılır
+    tasarruf_orani_min: 0.20    # net gelirin en az bu kadarı kenara
+    tek_varlik_max_pay: 0.40    # tek varlık sınıfı portföyün en fazla bu kadarı
+    likidite_min_pay: 0.15      # portföyün en az bu kadarı likit
