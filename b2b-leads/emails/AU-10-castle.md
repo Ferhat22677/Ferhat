@@ -23,8 +23,8 @@ there.
 Would that be useful?
 
 Kind regards,
-[AD SOYAD]
-[TELEFON] · [PORTFOLIO]
+[Full Name]
+[Phone] · [Portfolio link]
 
 --
 If you'd rather not hear from me again, just reply and I won't follow up.

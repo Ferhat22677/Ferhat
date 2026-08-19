@@ -20,8 +20,8 @@ Sie sehen zuerst das Ergebnis und entscheiden dann, ob es für Sie passt. Es
 entstehen keine Kosten.
 
 Freundliche Grüße
-[AD SOYAD]
-[TELEFON] · [PORTFOLIO]
+[Vor- und Nachname]
+[Telefonnummer] · [Portfolio-Link]
 
 --
 Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.

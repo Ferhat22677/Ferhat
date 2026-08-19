@@ -24,8 +24,8 @@ Sie weitermachen möchten.
 Wenn Sie mögen, schicke ich Ihnen einfach einen Vorschlag zu.
 
 Freundliche Grüße
-[AD SOYAD]
-[TELEFON] · [PORTFOLIO]
+[Vor- und Nachname]
+[Telefonnummer] · [Portfolio-Link]
 
 --
 Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort –

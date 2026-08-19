@@ -68,3 +68,35 @@ e-postayla erişilemez kılıyor.
 - Avustralya: Spam Act 2003 — kamuya açık iş adresi + işletmenin faaliyetiyle
   ilgili teklif "inferred consent" sayılabilir; gönderen kimliği ve opt-out zorunlu.
 - Her taslakta opt-out satırı var. Tahmini/üretilmiş e-posta adresi kullanılmadı.
+
+## Dil kuralı (zorunlu)
+
+Müşteriye giden **her şey** işletmenin kendi dilinde yazılır. İstisna yok.
+
+| Ülke | E-posta dili | Hitap / kapanış |
+|---|---|---|
+| Almanya, Avusturya, İsviçre (DE) | Almanca | `Guten Tag,` … `Freundliche Grüße` |
+| Avustralya, İngiltere | İngilizce | `Hello,` … `Kind regards,` |
+| Hollanda | Hollandaca (veya İngilizce, kabul görüyor) | `Goedendag,` … `Met vriendelijke groet` |
+
+Bu kural **imza yer tutucularını da kapsar.** Almanca bir mektubun altında
+`[AD SOYAD]` yazması metnin şablondan üretildiğini ele verir ve güveni kırar.
+Doğrusu:
+
+- Almanca → `[Vor- und Nachname]` · `[Telefonnummer]` · `[Portfolio-Link]`
+- İngilizce → `[Full Name]` · `[Phone]` · `[Portfolio link]`
+
+Türkçe yalnızca **iç dokümanlarda** kullanılır: `README.md`, `leads.csv`,
+`hat-B-arama-listesi.md` ve sohbetteki özetler. Bunlar Ferhat'ın kendi çalışma
+materyali, müşteriye gitmez.
+
+### Çıplak alan adı yazma
+
+Gmail, gövdedeki çıplak alan adlarını (`ornek.com.au`) otomatik olarak
+`https://www.google.com/url?q=...&source=gmail&ust=...` sarmalayıcısına çevirir.
+Düz metin gövdede bu, uzun ve spam görünümlü bir bağlantı olarak okunur.
+
+Bu yüzden gövdede alan adı yazmak yerine işletmeyi tarif et:
+"Ihren Internetauftritt", "die Website Ihres Salons", "your website".
+Sorunun konusu alan adının kendisiyse (bkz. AU-09 Merlot), adı tarif ederek geç:
+"the merlotresidential address, not the current one".

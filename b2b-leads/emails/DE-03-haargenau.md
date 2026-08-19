@@ -21,8 +21,8 @@ Das ist für Sie kostenlos und unverbindlich – Sie sehen zuerst den Entwurf un
 entscheiden danach.
 
 Freundliche Grüße
-[AD SOYAD]
-[TELEFON] · [PORTFOLIO]
+[Vor- und Nachname]
+[Telefonnummer] · [Portfolio-Link]
 
 --
 Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.
