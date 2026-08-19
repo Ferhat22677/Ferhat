@@ -27,8 +27,7 @@ rest afterwards.
 Would you like me to send that over?
 
 Kind regards,
-[Full Name]
-[Phone] · [Portfolio link]
+Ferhat
 
 --
 If you'd rather not hear from me again, just reply and I won't follow up.

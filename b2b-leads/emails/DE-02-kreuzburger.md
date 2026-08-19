@@ -24,8 +24,7 @@ schauen sich das Ergebnis an und entscheiden dann in Ruhe.
 Soll ich Ihnen etwas schicken?
 
 Freundliche Grüße
-[Vor- und Nachname]
-[Telefonnummer] · [Portfolio-Link]
+Ferhat
 
 --
 Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.

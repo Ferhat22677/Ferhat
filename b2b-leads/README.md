@@ -79,12 +79,17 @@ Müşteriye giden **her şey** işletmenin kendi dilinde yazılır. İstisna yok
 | Avustralya, İngiltere | İngilizce | `Hello,` … `Kind regards,` |
 | Hollanda | Hollandaca (veya İngilizce, kabul görüyor) | `Goedendag,` … `Met vriendelijke groet` |
 
-Bu kural **imza yer tutucularını da kapsar.** Almanca bir mektubun altında
-`[AD SOYAD]` yazması metnin şablondan üretildiğini ele verir ve güveni kırar.
-Doğrusu:
+Bu kural **imza bloğunu da kapsar.** Almanca bir mektubun altında Türkçe bir
+etiket durması metnin şablondan üretildiğini ele verir ve güveni kırar.
 
-- Almanca → `[Vor- und Nachname]` · `[Telefonnummer]` · `[Portfolio-Link]`
-- İngilizce → `[Full Name]` · `[Phone]` · `[Portfolio link]`
+**Yürürlükteki imza (Ferhat'ın kararı):** yalnızca `Ferhat`. Telefon numarası
+yok. Alıcı doğrudan yanıtladığında mesaj zaten gönderen Gmail adresine düşüyor,
+yani iletişim yolu açık.
+
+```
+Freundliche Grüße        Kind regards,
+Ferhat                   Ferhat
+```
 
 Türkçe yalnızca **iç dokümanlarda** kullanılır: `README.md`, `leads.csv`,
 `hat-B-arama-listesi.md` ve sohbetteki özetler. Bunlar Ferhat'ın kendi çalışma

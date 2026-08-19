@@ -23,8 +23,7 @@ there.
 Would that be useful?
 
 Kind regards,
-[Full Name]
-[Phone] · [Portfolio link]
+Ferhat
 
 --
 If you'd rather not hear from me again, just reply and I won't follow up.

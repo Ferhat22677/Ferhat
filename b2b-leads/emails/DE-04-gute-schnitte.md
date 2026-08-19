@@ -20,8 +20,7 @@ Sie sehen zuerst das Ergebnis und entscheiden dann, ob es für Sie passt. Es
 entstehen keine Kosten.
 
 Freundliche Grüße
-[Vor- und Nachname]
-[Telefonnummer] · [Portfolio-Link]
+Ferhat
 
 --
 Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.

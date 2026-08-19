@@ -21,8 +21,7 @@ Das ist für Sie kostenlos und unverbindlich – Sie sehen zuerst den Entwurf un
 entscheiden danach.
 
 Freundliche Grüße
-[Vor- und Nachname]
-[Telefonnummer] · [Portfolio-Link]
+Ferhat
 
 --
 Falls Sie keine weiteren Nachrichten wünschen, genügt eine kurze Antwort.
