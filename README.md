@@ -116,3 +116,11 @@ senaryo → seslendirme → montaj → altyazı → thumbnail → SEO
 ```
 
 Şartname: [05 §8](docs/05-uretim-hatti.md#8-faz-2de-yazılacaklar).
+
+---
+
+## Bu repodaki diğer projeler
+
+| Dizin | Proje | Durum |
+|---|---|---|
+| [`dental-clinic/`](dental-clinic/) | Diş kliniği mobil uygulaması (ilk freelance müşteri) — plan, mimari, maliyet analizi | Faz 1: plan hazır, geliştirme başlamadı |
