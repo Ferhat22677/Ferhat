@@ -1,0 +1,130 @@
+# Her sayısal iddianın kaynağı.
+#
+# Kural: dokümanlarda kaynaksız sayı YOK. Bir sayı eklersen kaynağını da ekle.
+# E-ticaret kuralları, fiyatlar ve reklam maliyetleri hızlı değişir —
+# 6 AYDA BİR YENİDEN DOĞRULA.
+
+meta:
+  arastirma_tarihi: "2026-09-20"
+  yeniden_dogrulama: "2027-03-20"
+
+kaynaklar:
+  gumruk_sifir_limit:
+    iddia: "6 Şubat 2026'dan itibaren bireysel gümrük muafiyet limiti 0 Euro; basitleştirilmiş beyan kaldırıldı"
+    url: "https://www.ideasoft.com.tr/yurtdisi-urun-getirme-siniri/"
+    tarih: "2026-09-20"
+
+  gumruk_hesaplama:
+    iddia: "Her paket normal ithalat rejimine tabi; noterden gümrük müşavirine vekalet gerekiyor. AB %0, Çin/ABD/İngiltere %5 gümrük vergisi + KDV + ÖTV + İGV"
+    url: "https://kobitime.com/2026-gumruk-vergisi-hesaplama-araci-ve-vergi-rehberi/"
+    tarih: "2026-09-20"
+
+  shopify_fiyat:
+    iddia: "Basic $39/ay aylık, $29/ay yıllık. Shopify Payments Türkiye'de aktif değil; üçüncü taraf sağlayıcıda Basic planda %2 işlem ücreti"
+    url: "https://eticaretradari.com/e-ticaret/shopify-fiyatlari/"
+    tarih: "2026-09-20"
+
+  shopify_promo:
+    iddia: "3 gün bedava + 3 ay $1/ay. Yeni hesap, tek e-posta, sadece aylık ödemede; yıllığa geçersen promosyon yanar"
+    url: "https://www.demandsage.com/shopify-free-trial/"
+    tarih: "2026-09-20"
+
+  autods_fiyat:
+    iddia: "Shopify için Import $26,90/ay (200 ürün), Starter $39,90 (500), Advanced $66,90 (1000+). $0,99'a 3 günlük deneme, yıllık ödemede ~%25 indirim"
+    url: "https://eshoppick.com/en/blog/autods-pricing"
+    tarih: "2026-09-20"
+
+  odeme_turkiye:
+    iddia: "PayPal Türkiye'de 2016'dan beri yok; Stripe ve Shopify Payments de yok. iyzico, PayTR, craftgate kullanılır"
+    url: "https://nodusworks.com/en/blog/shopify-turkey-guide-payment-shipping-legal-requirements-and-setup-2026"
+    tarih: "2026-09-20"
+
+  sanal_pos:
+    iddia: "Tek çekim komisyonları %1,5-4 aralığında. PayTR ertesi gün ödemede ~%1,79, iyzico kurumsal başlangıç ~%3,99"
+    url: "https://www.moyduz.com/blog/sanal-pos-komisyon-oranlari-2026"
+    tarih: "2026-09-20"
+
+  bagkur_2026:
+    iddia: "2026'da düzenli ödeme %5 indirimiyle aylık 9.743,85 TL. 18-29 yaş prim muafiyeti 1 Ocak 2026'dan itibaren yeni kuruluşlar için kaldırıldı"
+    url: "https://www.smmmemrahkucukdeniz.com/sahis-sirketi-kurmak/"
+    tarih: "2026-09-20"
+
+  genc_girisimci:
+    iddia: "Genç girişimci gelir vergisi istisnası: 3 yıl boyunca yıllık 400.000 TL'ye kadar kârdan gelir vergisi yok"
+    url: "https://www.smmmemrahkucukdeniz.com/sahis-sirketi-kurmak/"
+    tarih: "2026-09-20"
+
+  sahis_sirketi_maliyet:
+    iddia: "E-ticaret şahıs şirketi kuruluş maliyeti 2026'da 5.000-8.000 TL"
+    url: "https://onmuhasebeciniz.com/blogs/sahis-sirketi-kurma-maliyeti-2026"
+    tarih: "2026-09-20"
+
+  sgk_4a_bagkur:
+    iddia: "Aktif 4A (SSK) sigortası devam ettiği sürece şahıs şirketi sahibi Bağ-Kur (4B) primi ödemez. Limited ortağı/müdürü ve anonim yönetim kurulu üyesi bu muafiyetten yararlanamaz"
+    url: "https://www.istanbulmalimusavirlik.net/sigortali-calisirken-sirket-kurmak/"
+    tarih: "2026-09-20"
+
+  esnaf_muafligi:
+    iddia: "GVK 9/10 — evde kendi emeğiyle üretilen ürünlerin internetten satışında yıllık 1.900.000 TL'ye kadar gelir vergisi muafiyeti. Yeniden satış KAPSAM DIŞI"
+    url: "https://www.ticimax.com/blog/e-ticaret-esnaf-muafiyet"
+    tarih: "2026-09-20"
+
+  etbis:
+    iddia: "E-ticaret faaliyetinde ETBİS kaydı zorunlu; e-Devlet üzerinden, vergi no + MERSİS + domain bilgisiyle"
+    url: "https://etbis.ticaret.gov.tr"
+    tarih: "2026-09-20"
+
+  tiktok_shop_buyume:
+    iddia: "TikTok Shop ABD satışları 2025'te %108 büyüyerek 15,82 milyar $'a ulaştı; ABD'nin en hızlı büyüyen e-ticaret kanalı"
+    url: "https://dropship-spy.com/blog/tiktok-dropshipping-winning-products-2026"
+    tarih: "2026-09-20"
+
+  tiktok_donusum:
+    iddia: "TikTok Shop dönüşüm oranı %4,7 — Instagram Shopping %2,1, Facebook Shops %1,8"
+    url: "https://dropship-spy.com/blog/tiktok-dropshipping-winning-products-2026"
+    tarih: "2026-09-20"
+
+  kazanan_urun_kriterleri:
+    iddia: "$15-50 fiyat aralığı en yüksek dönüşümü veriyor; ürün görsel olarak gösterilebilir, derde çözüm ve anlık alım dürtüsü yaratan tipte olmalı"
+    url: "https://dropship-spy.com/blog/tiktok-dropshipping-winning-products-2026"
+    tarih: "2026-09-20"
+
+  trend_kategoriler_global:
+    iddia: "Güzellik, ev gereçleri, evcil hayvan ürünleri, teknoloji aksesuarları ve wellness en yüksek büyümeyi gösteren kategoriler"
+    url: "https://www.sellthetrend.com/blog/trending-products-for-dropshipping"
+    tarih: "2026-09-20"
+
+  meta_reklam_maliyet:
+    iddia: "Türkiye'de e-ticaret CPM 40-90 TL, kozmetik 50-110 TL; CPA 120-180 TL; hedef ROAS 3-5x"
+    url: "https://prismindmedia.com/instagram-reklam-ucretleri/"
+    tarih: "2026-09-20"
+
+  pet_pazari:
+    iddia: "Türkiye pet pazarı 1,9 milyar $; 2028'de 3,5 milyar $ bekleniyor; 2025-26 adet bazında %20 büyüme; sahiplik 5 yılda %40 arttı"
+    url: "https://www.perakendemuhendisi.com/ekonomiye-pati-degdi-pet-urunleri-pazari-buyuyor-www-marketingturkiye-com/"
+    tarih: "2026-09-20"
+
+  turkiye_trend_kategoriler:
+    iddia: "2026'da Trendyol'da en hızlı büyüyen kategori kozmetik ve kişisel bakım; fonksiyonel bakım ürünleri ~5 kat büyüdü"
+    url: "https://www.moyduz.com/blog/en-cok-satilan-urunler"
+    tarih: "2026-09-20"
+
+  turk_shopify_magazalari:
+    iddia: "Türkiye'de 15.000'den fazla aktif Shopify mağazası var"
+    url: "https://www.skailama.com/shopify-stores/turkey"
+    tarih: "2026-09-20"
+
+  kozmetik_uts:
+    iddia: "5324 sayılı Kozmetik Kanunu gereği kozmetik ürün piyasaya arz edilmeden önce ÜTS üzerinden TİTCK'ya bildirim zorunlu"
+    url: "https://www.titck.gov.tr/faaliyetalanlari/kozmetik/bildirim"
+    tarih: "2026-09-20"
+
+  mikro_ihracat:
+    iddia: "Mikro ihracat sınırı 4 Aralık 2025'ten itibaren 600 kg ve 30.000 Euro. ETGB ile gümrük müşaviri olmadan. Mal Türkiye'den çıkmalı"
+    url: "https://kobitime.com/etgb-nedir-mikro-ihracat-siniri-2026/"
+    tarih: "2026-09-20"
+
+  kargo_geliver:
+    iddia: "Anlaşmasız kargo gönderimi 105 TL'den başlıyor; Geliver Shopify entegrasyonu ile 10+ kargo firması tek panelden"
+    url: "https://geliver.io/entegrasyon/shopify"
+    tarih: "2026-09-20"

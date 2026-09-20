@@ -1,0 +1,117 @@
+# Kazanan ürün puanlama kriterleri — TEK DOĞRULUK KAYNAĞI
+#
+# docs/03-urun-secimi.md içindeki tablolar bu dosyadan üretilir.
+# Elle düzenlenmez: scripts/urun-puanla.py çalıştırılır.
+#
+# Önceliğin değişirse `weights` bloğunu düzenleyip scripti çalıştır —
+# tablo kendini yeniden hesaplar.
+
+meta:
+  arastirma_tarihi: "2026-09-20"
+  hedef_pazar: "ABD / Avrupa"
+  para_birimi: "USD"
+  # Reklamla satışta ürün maliyeti ile satış fiyatı arasında olması gereken
+  # minimum kat. Altına inersen reklam masrafı kârı yer.
+  min_kat: 3.0
+  # TikTok/Meta'da en yüksek dönüşümü veren fiyat aralığı.
+  tatli_nokta_min: 15
+  tatli_nokta_max: 50
+
+weights:
+  gorsellik: 0.25        # videoda "vay be" dedirtiyor mu
+  problem_cozme: 0.20    # gerçek bir derdi çözüyor mu
+  kar_marji: 0.20        # 3 kat kuralını sağlıyor mu
+  kargo_kolayligi: 0.15  # hafif, küçük, kırılmaz mı
+  iade_riski: 0.10       # beden/renk/kalite sorunu çıkar mı (yüksek = az riskli)
+  rekabet: 0.10          # pazar doymuş mu (yüksek = az rakip)
+
+# Örnek ürün fikirleri. Kendi fikirlerini bu listeye ekleyip
+# `python3 scripts/urun-puanla.py` çalıştır.
+urunler:
+  - id: pet-tuy-toplayici
+    ad: "Evcil hayvan tüy toplayıcı rulo"
+    kategori: "Evcil hayvan"
+    alis_usd: 4.5
+    satis_usd: 24.9
+    gorsellik: 9          # önce/sonra videosu çok etkili
+    problem_cozme: 9      # her kedi/köpek sahibinin gerçek derdi
+    kargo_kolayligi: 9    # hafif, kırılmaz
+    iade_riski: 8         # beden sorunu yok
+    rekabet: 5            # bilinen ürün, rakip var
+
+  - id: tasinabilir-blender
+    ad: "Taşınabilir USB şarjlı blender"
+    kategori: "Mutfak / wellness"
+    alis_usd: 9.0
+    satis_usd: 34.9
+    gorsellik: 9
+    problem_cozme: 7
+    kargo_kolayligi: 6    # ağırca, pil içeriyor
+    iade_riski: 5         # elektronik, arıza iadesi
+    rekabet: 3            # çok doymuş
+
+  - id: led-makyaj-aynasi
+    ad: "LED ışıklı katlanır makyaj aynası"
+    kategori: "Güzellik"
+    alis_usd: 6.0
+    satis_usd: 27.9
+    gorsellik: 8
+    problem_cozme: 7
+    kargo_kolayligi: 6    # kırılabilir
+    iade_riski: 6
+    rekabet: 4
+
+  - id: kedi-otlatma-oyuncagi
+    ad: "Kedi zihinsel aktivite / yavaş yedirme oyuncağı"
+    kategori: "Evcil hayvan"
+    alis_usd: 5.5
+    satis_usd: 29.9
+    gorsellik: 8          # kedi videosu = garantili izlenme
+    problem_cozme: 8      # sıkılan kedi, hızlı yeme sorunu
+    kargo_kolayligi: 8
+    iade_riski: 9         # beden/renk sorunu yok
+    rekabet: 7            # niş, rakip az
+
+  - id: posture-duzeltici
+    ad: "Duruş düzeltici sırt bandı"
+    kategori: "Wellness"
+    alis_usd: 5.0
+    satis_usd: 26.9
+    gorsellik: 6
+    problem_cozme: 8
+    kargo_kolayligi: 9
+    iade_riski: 3         # BEDEN SORUNU — iade oranı yüksek
+    rekabet: 3
+
+  - id: telefon-tripod-halka
+    ad: "Halka ışıklı telefon tripodu"
+    kategori: "Teknoloji aksesuarı"
+    alis_usd: 8.0
+    satis_usd: 32.9
+    gorsellik: 7
+    problem_cozme: 7
+    kargo_kolayligi: 6
+    iade_riski: 6
+    rekabet: 3
+
+  - id: otomatik-sabunluk
+    ad: "Sensörlü otomatik sabunluk"
+    kategori: "Ev gereçleri"
+    alis_usd: 7.0
+    satis_usd: 29.9
+    gorsellik: 8          # #CleanTok'ta çok izleniyor
+    problem_cozme: 6
+    kargo_kolayligi: 7
+    iade_riski: 6
+    rekabet: 4
+
+  - id: kopek-egitim-dugmesi
+    ad: "Köpek iletişim/eğitim düğme seti"
+    kategori: "Evcil hayvan"
+    alis_usd: 11.0
+    satis_usd: 44.9
+    gorsellik: 10         # konuşan köpek videoları viral
+    problem_cozme: 7
+    kargo_kolayligi: 7
+    iade_riski: 8
+    rekabet: 8            # yeni, rakip çok az

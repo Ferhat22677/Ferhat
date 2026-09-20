@@ -1,4 +1,39 @@
-# YouTube Büyüme Sistemi
+# Ferhat · Projeler
+
+Bu repoda iki bağımsız proje var. Her biri kendi dokümanları, verisi ve
+scriptleriyle ayrı çalışır.
+
+| Proje | Ne | Durum |
+|---|---|---|
+| 🛒 **[E-Ticaret / Dropshipping](eticaret/README.md)** | AutoDS + Shopify ile evden dropshipping. ABD/Avrupa pazarı | Strateji ve kurulum rehberi hazır |
+| 📹 **[YouTube Büyüme Sistemi](#-youtube-büyüme-sistemi)** | Yüz göstermeden İngilizce YouTube kanalı | Faz 1 (strateji) hazır |
+
+---
+
+## 🛒 E-Ticaret / Dropshipping
+
+Sıfırdan, evden, bilgisayar başında dropshipping kurma rehberi. **AutoDS** ile
+ürün bulup **Shopify**'a eklemek, **sosyal medyadan** satmak. Hedef pazar
+ABD/Avrupa, işletme merkezi Türkiye. Hiç bilgi gerektirmez.
+
+**→ [eticaret/README.md](eticaret/README.md)**
+
+| Karar | Sonuç |
+|---|---|
+| Hedef pazar | **ABD / Avrupa** — Türkiye'ye AutoDS ile satış gümrük nedeniyle kapalı |
+| Araç maliyeti | ~**$100** (ilk 3 ay) |
+| Şirket | ⚠️ Zorunlu · ~39-45K TL (3 ay) · Bağ-Kur'suz ~10-15K TL |
+| En güçlü hamle | **SGK'lı bir iş** → Bağ-Kur düşer → **~29.232 TL** tasarruf |
+| İlk satış hedefi | 30 gün |
+
+```bash
+python3 eticaret/scripts/urun-puanla.py --print    # ürün fikirlerini puanla
+python3 eticaret/scripts/kar-hesapla.py --alis 4.5 --satis 24.9 --reklam 8
+```
+
+---
+
+## 📹 YouTube Büyüme Sistemi
 
 Sıfırdan İngilizce (ABD/İngiltere hedefli), yüz göstermeden yönetilen bir YouTube kanalı kurma ve büyütme projesi. Bütçe **$0-50/ay**, günlük insan müdahalesi **~15 dakika**.
 

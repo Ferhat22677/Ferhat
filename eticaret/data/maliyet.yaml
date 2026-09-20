@@ -1,0 +1,107 @@
+# Maliyet kalemleri — TEK DOĞRULUK KAYNAĞI
+# Her kalemin kaynağı data/kaynaklar.yaml içinde.
+# Araştırma tarihi: 2026-09-20. Fiyatlar hızlı değişir — 6 ayda bir doğrula.
+
+meta:
+  arastirma_tarihi: "2026-09-20"
+  not: >
+    Dolar kalemlerini güncel kurla çarp. Kur her gün değiştiği için
+    bu dosyada TL karşılığı YAZILMAZ — yanlış rakam, yanlış karar demektir.
+
+araclar:
+  shopify_promosyon:
+    ad: "Shopify (ilk 3 ay promosyonu)"
+    tutar_usd: 3
+    birim: "3 ay toplam"
+    kaynak: shopify_promo
+    not: "3 gün bedava + $1/ay × 3 ay. Sadece YENİ e-posta ve AYLIK ödemede."
+  shopify_basic_aylik:
+    ad: "Shopify Basic (promosyon bitince, aylık ödeme)"
+    tutar_usd: 39
+    birim: "ay"
+    kaynak: shopify_fiyat
+  shopify_basic_yillik:
+    ad: "Shopify Basic (yıllık ödeme)"
+    tutar_usd: 29
+    birim: "ay"
+    kaynak: shopify_fiyat
+  autods_deneme:
+    ad: "AutoDS deneme"
+    tutar_usd: 0.99
+    birim: "3 gün"
+    kaynak: autods_fiyat
+  autods_import:
+    ad: "AutoDS Import planı (Shopify, 200 ürün)"
+    tutar_usd: 26.90
+    birim: "ay"
+    kaynak: autods_fiyat
+  autods_starter:
+    ad: "AutoDS Starter planı (500 ürün)"
+    tutar_usd: 39.90
+    birim: "ay"
+    kaynak: autods_fiyat
+  domain:
+    ad: "Alan adı (site ismi)"
+    tutar_usd: 12
+    birim: "yıl"
+    kaynak: null
+    not: "Yaklaşık. .com için tipik ilk yıl fiyatı."
+
+reklam:
+  minimum_test:
+    ad: "Tek ürünü doğru test etmenin minimumu"
+    tutar_usd: 300
+    birim: "toplam"
+    not: "Bu rakamın altında veri anlamlı olmaz; kör atış olur."
+  saglikli_test:
+    ad: "3-4 ürün test etmek için sağlıklı bütçe"
+    tutar_usd_min: 600
+    tutar_usd_max: 1500
+    birim: "toplam"
+
+turkiye_yasal:
+  sirket_kurulus:
+    ad: "Şahıs şirketi kuruluşu (e-ticaret)"
+    tutar_tl_min: 5000
+    tutar_tl_max: 8000
+    birim: "tek seferlik"
+    kaynak: sahis_sirketi_maliyet
+  bagkur:
+    ad: "Bağ-Kur primi"
+    tutar_tl: 9743.85
+    birim: "ay"
+    kaynak: bagkur_2026
+    not: >
+      Düzenli ödeme %5 indirimi uygulanmış hali. 18-29 yaş prim muafiyeti
+      1 Ocak 2026'dan itibaren YENİ kuruluşlar için kaldırıldı.
+  mali_musavir:
+    ad: "Mali müşavir"
+    tutar_tl_min: 1500
+    tutar_tl_max: 2500
+    birim: "ay"
+    kaynak: sahis_sirketi_maliyet
+    not: "Şahıs şirketi için tipik aralık; bölgeye ve iş hacmine göre değişir."
+
+kesintiler:
+  shopify_islem_ucreti_basic:
+    ad: "Shopify işlem ücreti (Shopify Payments kullanılmadığında)"
+    oran_yuzde: 2.0
+    kaynak: shopify_fiyat
+    not: "Basic planda %2, Grow %1, Advanced %0,6. Türkiye'de Shopify Payments yok, bu yüzden HER ZAMAN uygulanır."
+  paytr_komisyon:
+    ad: "PayTR sanal POS komisyonu (ertesi gün ödeme)"
+    oran_yuzde: 1.79
+    kaynak: sanal_pos
+  iyzico_komisyon:
+    ad: "iyzico sanal POS komisyonu (başlangıç seviyesi)"
+    oran_yuzde: 3.99
+    kaynak: sanal_pos
+    not: "Hacim arttıkça pazarlık edilebilir."
+
+vergi_istisnalari:
+  genc_girisimci:
+    ad: "Genç girişimci gelir vergisi istisnası"
+    tutar_tl: 400000
+    birim: "yıl, 3 yıl boyunca"
+    kaynak: genc_girisimci
+    not: "GEÇERLİ. Başvurulmazsa 3 yıl kayıp. Bağ-Kur muafiyetiyle karıştırma — o kaldırıldı."
